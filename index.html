@@ -780,15 +780,15 @@
           <div class="field"><label id="lblPomoLong"></label><input id="setPomoLong" type="number" min="1" max="90" value="15" /></div>
           <div class="field"><label id="lblPomoCycles"></label><input id="setPomoCycles" type="number" min="1" max="12" value="4" /></div>
         </div>
-        <div class="btn-row grow" style="margin-top:8px;">
-          <button id="btnSaveSettings" class="primary" onclick="savePreferences()"></button>
-        </div>
-		<div class="field" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;">
+        <div class="field" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;">
           <label for="setSoundAlerts" style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;">
             <input id="setSoundAlerts" type="checkbox" style="width:18px;height:18px;" onchange="onSoundToggleChange()" />
             <span id="lblSetSound"></span>
           </label>
           <button type="button" id="btnTestSound" class="chip" onclick="testWebSound()"></button>
+        </div>
+        <div class="btn-row grow" style="margin-top:8px;">
+          <button id="btnSaveSettings" class="primary" onclick="savePreferences()"></button>
         </div>
         <div class="btn-row grow" style="margin-top:8px;">
           <button id="btnOpenCfgFromSet" onclick="openConfigModal()"></button>
@@ -1049,17 +1049,15 @@ const I18N = {
     settings_sync_sec: "Interval Sync (detik)", settings_pomo_focus: "Fokus (menit)",
     settings_pomo_short: "Istirahat Singkat", settings_pomo_long: "Istirahat Panjang",
     settings_pomo_cycles: "Siklus Panjang", settings_save_btn: "Simpan Pengaturan",
-    settings_saved_ok: "Pengaturan disimpan.", 
-	
-	settings_sound: "Aktifkan bunyi & getar notifikasi",
+    settings_saved_ok: "Pengaturan disimpan.",
+    settings_sound: "Aktifkan bunyi & getar notifikasi",
     settings_test_sound: "🔊 Aktifkan & Tes Suara",
     sound_test_msg: "Suara notifikasi Mobile Web aktif!",
     notif_deadline: "Pengingat Tenggat ({when}): \"{title}\"",
     notif_deadline_due: "⏰ TENGGAT HABIS SEKARANG: \"{title}\"",
     notif_new_news: "Berita Tim Baru: {title}",
     notif_cancel_req: "Pengajuan 'Batalkan' baru: {title}",
-	
-	btn_cfg_github: "🔑 Config GitHub & Kunci",
+    btn_cfg_github: "🔑 Config GitHub & Kunci",
     btn_logout: "🚪 Logout", cfg_title: "Konfigurasi GitHub & Kunci (Lokal)",
     cfg_owner: "GitHub Owner", cfg_repo: "Nama Repo", cfg_branch: "Branch", cfg_token: "PAT Token",
     cfg_clear: "Hapus Data Lokal", cfg_save: "Simpan & Sync", cfg_clear_confirm: "Hapus token & kunci dari perangkat ini?",
@@ -1176,17 +1174,15 @@ const I18N = {
     settings_sync_sec: "Sync Interval (sec)", settings_pomo_focus: "Focus (min)",
     settings_pomo_short: "Short Break", settings_pomo_long: "Long Break",
     settings_pomo_cycles: "Long Break Cycles", settings_save_btn: "Save Settings",
-    settings_saved_ok: "Settings saved.", 
-	
-	settings_sound: "Enable sound & vibrate alerts",
+    settings_saved_ok: "Settings saved.",
+    settings_sound: "Enable sound & vibrate alerts",
     settings_test_sound: "🔊 Enable & Test Sound",
     sound_test_msg: "Mobile Web notification sound is active!",
     notif_deadline: "Deadline Alert ({when}): \"{title}\"",
     notif_deadline_due: "⏰ DEADLINE DUE NOW: \"{title}\"",
     notif_new_news: "New Team News: {title}",
     notif_cancel_req: "New 'Cancel' request: {title}",
-	
-	btn_cfg_github: "🔑 GitHub & Key Config",
+    btn_cfg_github: "🔑 GitHub & Key Config",
     btn_logout: "🚪 Logout", cfg_title: "GitHub & Crypto Setup (Local)",
     cfg_owner: "GitHub Owner", cfg_repo: "Repository", cfg_branch: "Branch", cfg_token: "PAT Token",
     cfg_clear: "Clear Local Data", cfg_save: "Save & Sync", cfg_clear_confirm: "Clear saved token and keys from this device?",
@@ -1259,7 +1255,6 @@ let cfg = { owner: "", repo: "teamgg", branch: "main", token: "", aes: "", pub: 
 let prefs = {
   lang: "id",
   theme: "dark_contrast",
-  soundAlerts: true,
   customTheme: { ...THEME_PRESETS.dark_contrast },
   taskColumns: [...DEFAULT_TASK_COLUMNS],
   savedUsername: "",
@@ -1268,7 +1263,8 @@ let prefs = {
   pomoShort: 5,
   pomoLong: 15,
   pomoCycles: 4,
-  taskViewMode: "cards"
+  taskViewMode: "cards",
+  soundAlerts: true
 };
 let activePalette = buildThemePalette(THEME_PRESETS.dark_contrast);
 let cryptoKeys = { aes: null, pub: null, priv: null, hasPrivateKey: false, ready: false };
@@ -1301,95 +1297,6 @@ let webAudioCtx = null;
 const notifiedDeadlines = new Set();
 const knownNewsIds = new Set();
 const knownCancelIds = new Set();
-
-function unlockWebAudio() {
-  try {
-    const AudioCtx = window.AudioContext || window.webkitAudioContext;
-    if (!AudioCtx) return null;
-    if (!webAudioCtx) webAudioCtx = new AudioCtx();
-    if (webAudioCtx.state === "suspended") webAudioCtx.resume();
-    return webAudioCtx;
-  } catch {
-    return null;
-  }
-}
-
-function playWebSound(kind = "info") {
-  if (prefs.soundAlerts === false) return;
-  try {
-    if (navigator.vibrate) {
-      if (kind === "alarm") navigator.vibrate([220, 80, 220, 80, 280]);
-      else if (kind === "warn") navigator.vibrate([140, 60, 140]);
-      else navigator.vibrate(90);
-    }
-    const ctx = unlockWebAudio();
-    if (!ctx) return;
-    const patterns = {
-      info: [[880, 0.12, 0.03], [1174.66, 0.18, 0]],
-      warn: [[659.25, 0.12, 0.03], [880, 0.12, 0.03], [1174.66, 0.22, 0]],
-      alarm: [[987.77, 0.14, 0.04], [1318.51, 0.14, 0.06], [987.77, 0.14, 0.04], [1318.51, 0.24, 0]]
-    };
-    const notes = patterns[kind] || patterns.info;
-    let t = ctx.currentTime + 0.02;
-    for (const [freq, dur, gap] of notes) {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = kind === "alarm" ? "triangle" : "sine";
-      osc.frequency.setValueAtTime(freq, t);
-      gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.28, t + 0.015);
-      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(t);
-      osc.stop(t + dur + 0.01);
-      t += dur + gap;
-    }
-  } catch {}
-}
-
-function notifyWebUser(msg, soundKind = "info") {
-  showToast(msg);
-  playWebSound(soundKind);
-}
-
-function onSoundToggleChange() {
-  prefs.soundAlerts = $("setSoundAlerts").checked;
-  savePrefsToStorage();
-  if (prefs.soundAlerts) unlockWebAudio();
-}
-
-function testWebSound() {
-  prefs.soundAlerts = true;
-  if ($("setSoundAlerts")) $("setSoundAlerts").checked = true;
-  savePrefsToStorage();
-  unlockWebAudio();
-  notifyWebUser(tr("sound_test_msg"), "warn");
-}
-
-function seedKnownNotifications() {
-  knownNewsIds.clear();
-  knownCancelIds.clear();
-  for (const n of (mergedState.news || [])) if (n.id) knownNewsIds.add(n.id);
-  for (const t of (mergedState.tasks || [])) if (t.cancel_status === "requested") knownCancelIds.add(t.id);
-}
-
-function checkIncomingWebNotifications() {
-  for (const n of (mergedState.news || [])) {
-    if (n.id && !knownNewsIds.has(n.id)) {
-      knownNewsIds.add(n.id);
-      notifyWebUser(tr("notif_new_news", { title: n.title || "" }), "info");
-    }
-  }
-  if (isAdmin()) {
-    for (const t of (mergedState.tasks || [])) {
-      if (t.cancel_status === "requested" && !knownCancelIds.has(t.id)) {
-        knownCancelIds.add(t.id);
-        notifyWebUser(tr("notif_cancel_req", { title: t.title || "" }), "warn");
-      }
-    }
-  }
-}
 
 const focusState = {
   mode: "pomodoro",
@@ -1474,6 +1381,98 @@ function showToast(msg) {
   clearTimeout(toastTimer);
   toastTimer = setTimeout(() => el.classList.add("hidden"), 3600);
 }
+
+function unlockWebAudio() {
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return null;
+    if (!webAudioCtx) webAudioCtx = new AudioCtx();
+    if (webAudioCtx.state === "suspended") webAudioCtx.resume();
+    return webAudioCtx;
+  } catch {
+    return null;
+  }
+}
+
+function playWebSound(kind = "info") {
+  if (prefs.soundAlerts === false) return;
+  try {
+    if (navigator.vibrate) {
+      if (kind === "alarm") navigator.vibrate([220, 80, 220, 80, 280]);
+      else if (kind === "warn") navigator.vibrate([140, 60, 140]);
+      else navigator.vibrate(90);
+    }
+    const ctx = unlockWebAudio();
+    if (!ctx) return;
+    const patterns = {
+      info: [[880, 0.12, 0.03], [1174.66, 0.18, 0]],
+      warn: [[659.25, 0.12, 0.03], [880, 0.12, 0.03], [1174.66, 0.22, 0]],
+      alarm: [[987.77, 0.14, 0.04], [1318.51, 0.14, 0.06], [987.77, 0.14, 0.04], [1318.51, 0.24, 0]]
+    };
+    const notes = patterns[kind] || patterns.info;
+    let t = ctx.currentTime + 0.02;
+    for (const [freq, dur, gap] of notes) {
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = kind === "alarm" ? "triangle" : "sine";
+      osc.frequency.setValueAtTime(freq, t);
+      gain.gain.setValueAtTime(0.0001, t);
+      gain.gain.exponentialRampToValueAtTime(0.28, t + 0.015);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(t);
+      osc.stop(t + dur + 0.01);
+      t += dur + gap;
+    }
+  } catch {}
+}
+
+function notifyWebUser(msg, soundKind = "info") {
+  showToast(msg);
+  playWebSound(soundKind);
+}
+
+function onSoundToggleChange() {
+  const el = document.getElementById("setSoundAlerts");
+  prefs.soundAlerts = Boolean(el && el.checked);
+  savePrefsToStorage();
+  if (prefs.soundAlerts) unlockWebAudio();
+}
+
+function testWebSound() {
+  prefs.soundAlerts = true;
+  const el = document.getElementById("setSoundAlerts");
+  if (el) el.checked = true;
+  savePrefsToStorage();
+  unlockWebAudio();
+  notifyWebUser(tr("sound_test_msg"), "warn");
+}
+
+function seedKnownNotifications() {
+  knownNewsIds.clear();
+  knownCancelIds.clear();
+  for (const n of (mergedState.news || [])) if (n.id) knownNewsIds.add(n.id);
+  for (const t of (mergedState.tasks || [])) if (t.cancel_status === "requested") knownCancelIds.add(t.id);
+}
+
+function checkIncomingWebNotifications() {
+  for (const n of (mergedState.news || [])) {
+    if (n.id && !knownNewsIds.has(n.id)) {
+      knownNewsIds.add(n.id);
+      notifyWebUser(tr("notif_new_news", { title: n.title || "" }), "info");
+    }
+  }
+  if (isAdmin()) {
+    for (const t of (mergedState.tasks || [])) {
+      if (t.cancel_status === "requested" && !knownCancelIds.has(t.id)) {
+        knownCancelIds.add(t.id);
+        notifyWebUser(tr("notif_cancel_req", { title: t.title || "" }), "warn");
+      }
+    }
+  }
+}
+
 function applyActiveTheme() {
   const base = prefs.theme === "custom"
     ? { ...THEME_PRESETS.dark_contrast, ...(prefs.customTheme || {}) }
@@ -2104,6 +2103,7 @@ function clearLocalConfig() {
   prefs.savedUsername = "";
   savePrefsToStorage();
   currentUser = null;
+  notifiedDeadlines.clear();
   repoVerified = false;
   dirEtags = { admin: null, users: null };
   fileShas = {};
@@ -2175,6 +2175,7 @@ function resolveAuthScreen(force = false) {
 
 async function submitAuth() {
   $("authErr").textContent = "";
+  unlockWebAudio();
   if (!isGitHubConfigured()) {
     $("authErr").textContent = tr("err_need_config");
     openConfigModal();
@@ -2295,6 +2296,7 @@ function lockToPin() {
 
 function logoutAccount() {
   currentUser = null;
+  notifiedDeadlines.clear();
   prefs.savedUsername = "";
   savePrefsToStorage();
   $("appView").classList.add("hidden");
@@ -2481,9 +2483,9 @@ function retranslateAll() {
   $("lblPomoShort").textContent = tr("settings_pomo_short");
   $("lblPomoLong").textContent = tr("settings_pomo_long");
   $("lblPomoCycles").textContent = tr("settings_pomo_cycles");
-  $("btnSaveSettings").textContent = tr("settings_save_btn");
   $("lblSetSound").textContent = tr("settings_sound");
   $("btnTestSound").textContent = tr("settings_test_sound");
+  $("btnSaveSettings").textContent = tr("settings_save_btn");
   $("btnOpenCfgFromSet").textContent = tr("btn_cfg_github");
   $("btnLogoutFromSet").textContent = tr("btn_logout");
 
@@ -2961,6 +2963,7 @@ function focusReset() {
   updateFocusVisuals();
 }
 function focusToggleStartPause() {
+  unlockWebAudio();
   if (!focusState.running) {
     if (!focusState.taskId) focusState.taskId = $("focusTaskSel").value;
     if (!focusState.startedIso) focusState.startedIso = utcNowIso();
@@ -3043,7 +3046,7 @@ async function commitFocusDuration(tid, addedSec, modeName) {
       }, me, `Admin log time: ${tid}`);
     }
     refreshAllViews();
-    showToast(tr("focus_logged_msg", { duration: formatDuration(addedSec), title: t.title }));
+    notifyWebUser(tr("focus_logged_msg", { duration: formatDuration(addedSec), title: t.title }), "info");
   } catch (e) { alert(e.message); }
 }
 
@@ -3112,6 +3115,7 @@ function onSecondTick() {
     updateFocusVisuals();
   }
   if (!currentUser) return;
+
   document.querySelectorAll("[data-cd-id]").forEach(el => {
     const t = tasksById[el.getAttribute("data-cd-id")];
     if (!t) return;
@@ -3119,6 +3123,7 @@ function onSecondTick() {
     el.textContent = cd.text;
     el.style.color = cdColor(cd.state);
   });
+
   const me = currentUser.username;
   for (const t of (mergedState.tasks || [])) {
     if (t.status === "Done") continue;
@@ -3178,7 +3183,9 @@ async function saveNewsFromModal() {
         const it = items.find(x => x.id === editingNewsId);
         if (it) Object.assign(it, { title, content, pinned, updated_at: utcNowIso() });
       } else {
-        items.push({ id: genId("n"), title, content, pinned, author: currentUser.username, created_at: utcNowIso() });
+        const newId = genId("n");
+        knownNewsIds.add(newId);
+        items.push({ id: newId, title, content, pinned, author: currentUser.username, created_at: utcNowIso() });
       }
       return d;
     }, currentUser.username, `Publish news: ${title}`);
@@ -3408,6 +3415,7 @@ async function changePersonalPin() {
 }
 
 async function init() {
+  document.addEventListener("pointerdown", unlockWebAudio, { passive: true });
   try {
     const savedPref = JSON.parse(localStorage.getItem(STORAGE_PREF_KEY) || "null");
     if (savedPref) prefs = { ...prefs, ...savedPref };
@@ -3443,8 +3451,6 @@ async function init() {
   } else {
     setSyncStatus("err", tr("err_need_config"));
   }
-  
-  document.addEventListener("pointerdown", unlockWebAudio, { passive: true });
 }
 
 init();
