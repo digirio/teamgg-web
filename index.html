@@ -3318,7 +3318,7 @@ async function adminDeleteUser(target) {
 }
 
 function loadSettingsToUi() {
-  $("setThemeSel").value = prefs.theme || "dark_contrast";
+  $("setThemeSel").value = prefs.theme || "light_contrast";
   $("customThemeBox").classList.toggle("hidden", prefs.theme !== "custom");
   const ct = prefs.customTheme || THEME_PRESETS.dark_contrast;
   $("custBg").value = ct.bg; $("custSurface").value = ct.surface; $("custInput").value = ct.input;
