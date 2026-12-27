@@ -1,0 +1,32 @@
+{
+  id .,
+  name GembalGembul by.mryo (TeamGG),
+  short_name TeamGG,
+  description Manajemen Tugas & Waktu Terenkripsi,
+  start_url .,
+  scope .,
+  display standalone,
+  orientation any,
+  background_color #EFF3EA,
+  theme_color #EFF3EA,
+  icons [
+    {
+      src .iconsicon-192.png,
+      sizes 192x192,
+      type imagepng,
+      purpose any
+    },
+    {
+      src .iconsicon-512.png,
+      sizes 512x512,
+      type imagepng,
+      purpose any
+    },
+    {
+      src .iconsicon-512-maskable.png,
+      sizes 512x512,
+      type imagepng,
+      purpose maskable
+    }
+  ]
+}

@@ -1,628 +1,449 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#0B0F19" id="metaThemeColor" />
-  <title>GembalGembul by.mryo (TeamGG v1.0.0)</title>
-  <style>
-    :root {
-      --bg: #0B0F19;
-      --surface: #131B2E;
-      --sidebar: #0F1626;
-      --input: #0D1424;
-      --text: #F1F5F9;
-      --muted: #94A3B8;
-      --border: #263554;
-      --accent: #00E5FF;
-      --accent2: #8B5CF6;
-      --accent-text: #0B0F19;
-      --btn-bg: #1B263F;
-      --btn-hover: #243354;
-      --nav-active: #132A3E;
-      --row-odd: #101727;
-      --header-bg: #15223B;
-      --ok: #34D399;
-      --warn: #F59E0B;
-      --err: #F87171;
-      --info: #38BDF8;
-      --ok-bg: #065F46;
-      --ok-fg: #ECFDF5;
-      --warn-bg: #78350F;
-      --warn-fg: #FEF3C7;
-      --err-bg: #7F1D1D;
-      --err-fg: #FEE2E2;
-      --pill-ok-bg: #0E2924;
-      --pill-err-bg: #32161E;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta id="metaThemeColor" name="theme-color" content="#EFF3EA">
+<meta id="metaColorScheme" name="color-scheme" content="light only">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta id="metaAppleStatusBar" name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="TeamGG">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./icons/apple-touch-icon.png">
+<title>GembalGembul by.mryo (TeamGG v1.0.0)</title>
+<style>
+:root {
+  color-scheme: light only;
+  forced-color-adjust: none;
+  --bg: #EFF3EA;
+  --surface: #E3EAD9;
+  --sidebar: #E8EEE1;
+  --input: #F7FAF4;
+  --text: #1F3021;
+  --muted: #768272;
+  --border: #B4BDB0;
+  --accent: #4D7C52;
+  --accent2: #6B8E4E;
+  --accent-text: #FFFFFF;
+  --btn-bg: #D3DBCA;
+  --btn-hover: #BFD0B9;
+  --nav-active: #C5D4BE;
+  --row-odd: #E8EEE1;
+  --header-bg: #CBD8C3;
+  --ok: #047857;
+  --warn: #B45309;
+  --err: #B91C1C;
+  --info: #0369A1;
+  --ok-bg: #D1FAE5;
+  --ok-fg: #065F46;
+  --warn-bg: #FEF3C7;
+  --warn-fg: #92400E;
+  --err-bg: #FEE2E2;
+  --err-fg: #991B1B;
+  --pill-ok-bg: #D1FAE5;
+  --pill-err-bg: #FEE2E2;
+}
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-      font-family: "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
-    }
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body {
+  margin: 0; padding: 0;
+  background-color: var(--bg); color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  font-size: 14px; line-height: 1.4;
+  min-height: 100%;
+  forced-color-adjust: none;
+}
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-size: 14px;
-      min-height: 100dvh;
-      overflow-x: hidden;
-    }
+.hidden { display: none !important; }
+.muted { color: var(--muted); font-size: 12px; }
+.mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; }
+.sec-title { color: var(--accent); font-size: 14px; font-weight: 800; margin: 0 0 8px 0; }
+.err-text { color: var(--err); font-size: 12px; font-weight: 600; min-height: 16px; }
 
-    .hidden { display: none !important; }
-    .mono { font-family: "Consolas", "SFMono-Regular", ui-monospace, monospace; }
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 12px;
+}
+.card.accent { border: 1.5px solid var(--accent); }
 
-    .top-header {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      background: var(--sidebar);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      backdrop-filter: blur(10px);
-    }
-    .brand-wrap { display: flex; flex-direction: column; min-width: 0; }
-    .brand-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--accent);
-      letter-spacing: 0.4px;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-    .brand-sub { font-size: 11px; color: var(--muted); }
-    .hdr-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+.field { margin-bottom: 10px; }
+.field label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; font-weight: 600; }
+input[type="text"], input[type="password"], input[type="number"], input[type="datetime-local"], select, textarea {
+  width: 100%;
+  background: var(--input);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 11px;
+  font-size: 14px;
+  font-family: inherit;
+  outline: none;
+}
+input:focus, select:focus, textarea:focus { border-color: var(--accent); }
+input:disabled, select:disabled, textarea:disabled { opacity: 0.58; }
+textarea { resize: vertical; min-height: 76px; }
 
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      border: 1px solid var(--border);
-      background: var(--nav-active);
-      color: var(--muted);
-    }
-    .pill.ok { background: var(--pill-ok-bg); border-color: var(--ok); color: var(--ok); }
-    .pill.err { background: var(--pill-err-bg); border-color: var(--err); color: var(--err); }
-    .pill.accent { border-color: var(--accent); color: var(--accent); }
-    .pill.warn { background: var(--warn-bg); border-color: var(--warn); color: var(--warn-fg); }
+.input-row { display: flex; gap: 6px; align-items: center; }
+.input-row input { flex: 1; min-width: 0; }
+.pin-input { font-family: Consolas, monospace; letter-spacing: 2px; font-size: 15px !important; }
+.pin-cnt { font-family: Consolas, monospace; font-size: 11px; font-weight: 700; min-width: 52px; text-align: center; color: var(--muted); }
 
-    .container {
-      max-width: 860px;
-      margin: 0 auto;
-      padding: 12px 12px 86px 12px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px;
-      margin-bottom: 12px;
-    }
-    .card.accent-border { border: 1.5px solid var(--accent); }
-    .card-hdr {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-    .sec-title {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--accent);
-      margin: 0;
-    }
-    .muted { color: var(--muted); font-size: 12px; }
+button {
+  background: var(--btn-bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 13px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+}
+button:hover { background: var(--btn-hover); border-color: var(--accent); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button.primary {
+  background: linear-gradient(90deg, var(--accent), var(--accent2));
+  color: #FFFFFF; border: none;
+}
+button.success { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok); }
+button.warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn); }
+button.danger { background: var(--err-bg); color: var(--err-fg); border-color: var(--err); }
+button.ghost { background: transparent; color: var(--muted); }
+button.chip { background: var(--nav-active); color: var(--accent); padding: 6px 9px; font-size: 11px; border-radius: 7px; }
+button.sm { padding: 6px 9px; font-size: 12px; }
+button.full { width: 100%; }
 
-    button {
-      background: var(--btn-bg);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 9px 13px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: transform 0.08s ease, border-color 0.15s ease, opacity 0.15s ease;
-    }
-    button:active { transform: scale(0.98); }
-    button:hover:not(:disabled) { border-color: var(--accent); }
-    button:disabled { opacity: 0.42; cursor: not-allowed; }
-    button.primary {
-      background: linear-gradient(90deg, var(--accent), var(--accent2));
-      color: #FFFFFF;
-      border: none;
-      font-weight: 700;
-    }
-    button.success { background: var(--ok-bg); color: var(--ok-fg); border-color: var(--ok); }
-    button.warn { background: var(--warn-bg); color: var(--warn-fg); border-color: var(--warn); }
-    button.danger { background: var(--err-bg); color: var(--err-fg); border-color: var(--err); }
-    button.ghost { background: transparent; color: var(--muted); border-color: var(--border); }
-    button.chip {
-      background: var(--nav-active);
-      color: var(--accent);
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      padding: 6px 9px;
-      font-size: 11px;
-      font-weight: 700;
-    }
-    button.sm { padding: 6px 10px; font-size: 12px; border-radius: 8px; }
-    button.icon-btn { padding: 6px 9px; font-size: 13px; min-width: 34px; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-    .btn-row.end { justify-content: flex-end; }
-    .btn-row.grow > button { flex: 1; }
+.btn-row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.btn-row.grow > button { flex: 1; }
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
 
-    .field { margin-bottom: 10px; }
-    label {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-    input, select, textarea {
-      width: 100%;
-      background: var(--input);
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-      padding: 9px 11px;
-      font-size: 14px;
-      outline: none;
-    }
-    input:focus, select:focus, textarea:focus { border-color: var(--accent); }
-    input:disabled, select:disabled, textarea:disabled { opacity: 0.55; }
-    textarea { resize: vertical; }
-    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    @media (max-width: 520px) {
-      .grid-2.stack-sm { grid-template-columns: 1fr; }
-    }
+.pill {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 3px 10px; border-radius: 999px;
+  font-size: 11px; font-weight: 700;
+  background: var(--nav-active); color: var(--accent); border: 1px solid var(--border);
+  white-space: nowrap;
+}
+.pill.ok { background: var(--pill-ok-bg); color: var(--ok); border-color: var(--ok); }
+.pill.err { background: var(--pill-err-bg); color: var(--err); border-color: var(--err); }
+.pill.accent { background: var(--nav-active); color: var(--accent); border-color: var(--accent); }
 
-    .pin-wrap { display: flex; align-items: center; gap: 6px; }
-    .pin-wrap input {
-      font-family: "Consolas", monospace;
-      font-size: 15px;
-      letter-spacing: 2px;
-    }
-    .pin-count {
-      min-width: 54px;
-      text-align: center;
-      font-family: "Consolas", monospace;
-      font-size: 11px;
-      font-weight: 700;
-      color: var(--muted);
-    }
+.banner-lock {
+  background: var(--err-bg); color: var(--err-fg);
+  border: 1px solid var(--err); border-radius: 9px;
+  padding: 8px 10px; font-size: 12px; font-weight: 700; margin-bottom: 10px;
+}
+.banner-cancel {
+  background: var(--warn-bg); color: var(--warn-fg);
+  border: 1px solid var(--warn); border-radius: 9px;
+  padding: 8px 10px; font-size: 12px; font-weight: 700; margin-bottom: 10px;
+}
 
-    .banner {
-      padding: 9px 11px;
-      border-radius: 9px;
-      font-size: 12px;
-      font-weight: 600;
-      margin-bottom: 10px;
-      line-height: 1.45;
-    }
-    .banner.lock { background: var(--err-bg); color: var(--err-fg); border: 1px solid var(--err); }
-    .banner.cancel { background: var(--warn-bg); color: var(--warn-fg); border: 1px solid var(--warn); }
-    .err-text { color: var(--err); font-size: 12px; font-weight: 600; min-height: 16px; margin-bottom: 6px; }
+/* Auth Screen */
+#authView {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  padding: calc(16px + env(safe-area-inset-top)) 16px calc(16px + env(safe-area-inset-bottom)) 16px;
+  max-width: 480px; margin: 0 auto;
+}
+.auth-topbar { display: flex; justify-content: space-between; align-items: center; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
+.auth-card {
+  background: var(--surface);
+  border: 1.5px solid var(--accent);
+  border-radius: 18px;
+  padding: 22px 18px;
+  margin: auto 0;
+}
+.brand-title { color: var(--accent); font-size: 20px; font-weight: 800; text-align: center; }
 
-    .auth-shell {
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      padding: 14px;
-    }
-    .auth-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-    .auth-center {
-      flex: 1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px 0;
-    }
-    .auth-card {
-      width: 100%;
-      max-width: 430px;
-      background: var(--surface);
-      border: 1.5px solid var(--accent);
-      border-radius: 18px;
-      padding: 22px 20px;
-      box-shadow: 0 12px 34px rgba(0, 0, 0, 0.35);
-    }
-    .saved-user-box {
-      background: var(--nav-active);
-      border: 1px solid var(--accent);
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-      margin-bottom: 12px;
-    }
-    .saved-user-name { font-size: 16px; font-weight: 800; color: var(--text); }
-    .saved-user-meta { font-size: 12px; font-weight: 700; color: var(--accent); margin-top: 2px; }
+/* App Shell */
+#appView { display: flex; flex-direction: column; min-height: 100vh; padding-bottom: calc(72px + env(safe-area-inset-bottom)); }
+.app-header {
+  position: sticky; top: 0; z-index: 20;
+  background: var(--sidebar);
+  border-bottom: 1px solid var(--border);
+  padding: calc(10px + env(safe-area-inset-top)) 14px 10px 14px;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.hdr-left { min-width: 0; }
+.hdr-brand { color: var(--accent); font-size: 15px; font-weight: 800; }
+.hdr-user { color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.app-main { padding: 14px; max-width: 960px; width: 100%; margin: 0 auto; flex: 1; }
 
-    .kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
-    @media (min-width: 680px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
-    .kpi-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-top: 3px solid var(--accent);
-      border-radius: 13px;
-      padding: 12px 14px;
-    }
-    .kpi-card.err { border-top-color: var(--err); }
-    .kpi-card.warn { border-top-color: var(--warn); }
-    .kpi-card.accent2 { border-top-color: var(--accent2); }
-    .kpi-lbl { font-size: 11px; color: var(--muted); font-weight: 600; }
-    .kpi-val { font-size: 22px; font-weight: 800; margin-top: 4px; }
+/* KPI Grid */
+.kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 12px; }
+@media (min-width: 680px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); } }
+.kpi-card {
+  background: var(--surface); border: 1px solid var(--border);
+  border-top: 3px solid var(--accent); border-radius: 13px; padding: 12px;
+}
+.kpi-card.k-overdue { border-top-color: var(--err); }
+.kpi-card.k-cancel { border-top-color: var(--warn); }
+.kpi-card.k-logged { border-top-color: var(--accent2); }
+.kpi-val { font-size: 22px; font-weight: 800; margin-top: 4px; }
 
-    .tab-bar { display: flex; gap: 6px; margin-bottom: 10px; overflow-x: auto; }
-    .tab-btn {
-      flex: 1;
-      white-space: nowrap;
-      text-align: center;
-      padding: 8px 10px;
-      font-size: 12px;
-      font-weight: 700;
-      background: var(--input);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 9px;
-    }
-    .tab-btn.active {
-      background: var(--nav-active);
-      color: var(--accent);
-      border-color: var(--accent);
-    }
+/* Task Tabs, Cards & Table */
+.tab-bar { display: flex; gap: 6px; margin-bottom: 10px; overflow-x: auto; }
+.tab-btn { flex: 1; white-space: nowrap; background: var(--sidebar); color: var(--muted); padding: 8px 10px; font-size: 12px; }
+.tab-btn.active { background: var(--nav-active); color: var(--accent); border-color: var(--accent); }
 
-    .table-scroll {
-      width: 100%;
-      overflow-x: auto;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-    }
-    table.gg-table {
-      width: 100%;
-      border-collapse: collapse;
-      min-width: 680px;
-      font-size: 12px;
-    }
-    table.gg-table th {
-      background: var(--header-bg);
-      color: var(--accent);
-      text-align: left;
-      padding: 9px 8px;
-      font-weight: 700;
-      border-bottom: 1.5px solid var(--accent);
-      white-space: nowrap;
-    }
-    table.gg-table td {
-      padding: 9px 8px;
-      border-bottom: 1px solid var(--border);
-      white-space: nowrap;
-    }
-    table.gg-table tbody tr:nth-child(even) { background: var(--row-odd); }
-    table.gg-table tbody tr { cursor: pointer; }
-    table.gg-table tbody tr:hover { background: var(--nav-active); }
+.task-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--border);
+  border-radius: 12px;
+  padding: 11px 12px;
+  margin-bottom: 9px;
+  cursor: pointer;
+}
+.task-card.mine { border-left-color: var(--accent); }
+.task-card:active { opacity: 0.85; }
+.task-card-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px 10px; }
+.tc-cell.wide { grid-column: 1 / -1; }
+.tc-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+.tc-val { font-size: 13px; word-break: break-word; }
 
-    .task-card {
-      background: var(--input);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 9px;
-      cursor: pointer;
-    }
-    .task-card.mine { border-left: 4px solid var(--accent); }
-    .task-card-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 6px 10px;
-    }
-    .tc-cell { min-width: 0; }
-    .tc-cell.wide { grid-column: 1 / -1; }
-    .tc-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.3px; }
-    .tc-val { font-size: 13px; font-weight: 600; word-break: break-word; margin-top: 1px; }
+.table-scroll { overflow-x: auto; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+.gg-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.gg-table th {
+  background: var(--header-bg); color: var(--accent);
+  text-align: center; padding: 9px 8px; white-space: nowrap;
+  border-bottom: 1.5px solid var(--accent);
+}
+.gg-table td {
+  padding: 8px; border-bottom: 1px solid var(--border);
+  white-space: nowrap; text-align: center; vertical-align: middle;
+}
+.gg-table th.col-title, .gg-table td.col-title {
+  text-align: left;
+}
+.gg-table tbody tr:nth-child(odd) { background: var(--row-odd); }
+.gg-table tbody tr { cursor: pointer; }
 
-    .ring-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 8px 0 12px 0;
-    }
-    .ring-svg { width: 240px; height: 240px; }
+/* Focus Hub Ring */
+.ring-wrap { display: flex; justify-content: center; align-items: center; margin: 10px 0; }
+.ring-svg { width: 230px; height: 230px; max-width: 100%; }
 
-    .news-card {
-      background: var(--input);
-      border: 1px solid var(--border);
-      border-left: 3px solid var(--accent2);
-      border-radius: 12px;
-      padding: 12px;
-      margin-bottom: 10px;
-    }
-    .news-card.pinned { border-color: var(--accent); border-left-width: 4px; }
-    .news-title { font-size: 14px; font-weight: 700; color: var(--text); }
-    .news-body { font-size: 13px; color: var(--text); opacity: 0.9; margin-top: 6px; white-space: pre-wrap; line-height: 1.45; }
+/* News Card */
+.news-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent2);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+.news-card.pinned { border-color: var(--accent); border-left: 4px solid var(--accent); }
+.news-title { font-size: 15px; font-weight: 800; }
+.news-body { margin-top: 6px; white-space: pre-wrap; word-break: break-word; font-size: 13px; }
 
-    .col-list {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: var(--input);
-      overflow: hidden;
-    }
-    .col-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 8px 10px;
-      border-bottom: 1px solid var(--border);
-      font-size: 13px;
-      font-weight: 600;
-    }
-    .col-row:last-child { border-bottom: none; }
+/* Settings Column Order & Custom Colors */
+.col-row {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 7px 10px; background: var(--input);
+  border: 1px solid var(--border); border-radius: 8px; margin-bottom: 6px;
+}
+.color-item { display: flex; flex-direction: column; gap: 4px; }
+.color-item input[type="color"] {
+  width: 100%; height: 36px; padding: 2px; border-radius: 8px;
+  border: 1px solid var(--border); background: var(--input); cursor: pointer;
+}
+.check-row { display: flex; align-items: center; gap: 8px; margin: 8px 0; cursor: pointer; }
+.check-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
 
-    .bottom-nav {
-      position: fixed;
-      bottom: 0;
-      left: 0;
-      right: 0;
-      z-index: 35;
-      background: var(--sidebar);
-      border-top: 1px solid var(--border);
-      display: flex;
-      justify-content: space-around;
-      padding: 6px 4px calc(6px + env(safe-area-inset-bottom));
-    }
-    .bnav-btn {
-      flex: 1;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      padding: 4px 2px;
-      font-size: 10px;
-      font-weight: 700;
-      border-radius: 8px;
-    }
-    .bnav-btn .ico { font-size: 17px; line-height: 1.1; }
-    .bnav-btn.active { color: var(--accent); background: var(--nav-active); }
+/* Bottom Navigation */
+.bnav {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+  background: var(--sidebar);
+  border-top: 1px solid var(--border);
+  display: flex; justify-content: space-around; align-items: stretch;
+  padding: 5px 4px calc(5px + env(safe-area-inset-bottom));
+}
+.bnav-btn {
+  flex: 1; background: transparent; border: none; border-radius: 8px;
+  color: var(--muted); padding: 6px 2px;
+  display: flex; flex-direction: column; align-items: center; gap: 2px;
+  font-size: 10px; font-weight: 700;
+}
+.bnav-btn .ico { font-size: 17px; line-height: 1; }
+.bnav-btn.active { background: var(--nav-active); color: var(--accent); }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 60;
-      background: rgba(0, 0, 0, 0.72);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 14px;
-    }
-    .modal-box {
-      width: 100%;
-      max-width: 470px;
-      max-height: 90dvh;
-      overflow-y: auto;
-      background: var(--surface);
-      border: 1.5px solid var(--accent);
-      border-radius: 16px;
-      padding: 16px;
-    }
-    .toast {
-      position: fixed;
-      top: 66px;
-      left: 50%;
-      transform: translateX(-50%);
-      z-index: 90;
-      background: var(--surface);
-      color: var(--text);
-      border: 1.5px solid var(--accent);
-      border-radius: 12px;
-      padding: 10px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
-      max-width: 90vw;
-      text-align: center;
-    }
-  </style>
+/* Modals & Toast */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 50;
+  background: rgba(0, 0, 0, 0.72);
+  display: flex; align-items: flex-end; justify-content: center;
+  padding: 12px;
+}
+@media (min-width: 640px) { .modal-backdrop { align-items: center; } }
+.modal-card {
+  width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto;
+  background: var(--surface);
+  border: 1.5px solid var(--accent);
+  border-radius: 16px;
+  padding: 16px;
+}
+.modal-hdr { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+
+#toastBox {
+  position: fixed; left: 50%; bottom: calc(82px + env(safe-area-inset-bottom)); transform: translateX(-50%);
+  z-index: 80; max-width: 92vw;
+  background: var(--surface); color: var(--text);
+  border: 1.5px solid var(--accent);
+  border-radius: 12px; padding: 10px 16px;
+  font-size: 13px; font-weight: 700; text-align: center;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.32);
+}
+</style>
 </head>
 <body>
 
-<div id="toastBox" class="toast hidden"></div>
-
-<div id="authView" class="auth-shell">
-  <div class="auth-top">
-    <span id="authStatus" class="pill">Ready</span>
+<!-- ==================== AUTH VIEW (4 MODES) ==================== -->
+<div id="authView">
+  <div class="auth-topbar">
+    <span id="authStatus" class="pill">● ...</span>
     <div class="btn-row">
-      <button id="btnAuthRetry" class="sm" onclick="triggerSync(true)">Sync</button>
-      <button id="btnAuthConfig" class="sm" onclick="openConfigModal()">🔑 Config</button>
+      <button class="sm" onclick="openConfigModal()">🔑 Config</button>
+      <button id="btnAuthRetry" class="sm" onclick="triggerSync(true)"></button>
       <button id="btnAuthLang" class="sm" onclick="toggleLanguage()">🌐 ID</button>
     </div>
   </div>
 
-  <div class="auth-center">
-    <div class="auth-card">
-      <div class="brand-title" style="text-align:center; font-size:19px;">⚡ GembalGembul by.mryo</div>
-      <div id="authBrandVer" class="muted" style="text-align:center; margin-bottom:10px;">TeamGG v1.0.0</div>
-      <h2 id="authTitle" style="text-align:center; margin:4px 0; font-size:18px;"></h2>
-      <div id="authSub" class="muted" style="text-align:center; margin-bottom:14px;"></div>
+  <div class="auth-card">
+    <div class="brand-title">⚡ GembalGembul by.mryo</div>
+    <div id="authBrandVer" class="muted" style="text-align:center;margin-bottom:14px;"></div>
 
-      <div id="authSavedCard" class="saved-user-box hidden">
-        <div id="authSavedName" class="saved-user-name">-</div>
-        <div id="authSavedMeta" class="saved-user-meta">-</div>
-      </div>
+    <h2 id="authTitle" style="text-align:center;margin:0 0 4px 0;font-size:18px;"></h2>
+    <div id="authSub" class="muted" style="text-align:center;margin-bottom:14px;"></div>
 
-      <div id="grpAuthUser" class="field">
-        <label id="lblAuthUser"></label>
-        <input id="authUser" autocomplete="username" />
-      </div>
-
-      <div id="grpAuthName" class="field hidden">
-        <label id="lblAuthName"></label>
-        <input id="authName" />
-      </div>
-
-      <div id="grpAuthPw" class="field">
-        <label id="lblAuthPw"></label>
-        <input id="authPw" type="password" autocomplete="current-password" />
-      </div>
-
-      <div id="grpAuthPw2" class="field hidden">
-        <label id="lblAuthPw2"></label>
-        <input id="authPw2" type="password" />
-      </div>
-
-      <div id="grpAuthPin" class="field hidden">
-        <label id="lblAuthPin"></label>
-        <div class="pin-wrap">
-          <input id="authPin" type="password" inputmode="numeric" maxlength="16" oninput="sanitizePinInput('authPin','authPinCount')" />
-          <span id="authPinCount" class="pin-count">0/6-16</span>
-          <button type="button" class="icon-btn" onclick="togglePeek('authPin')">👁</button>
-        </div>
-      </div>
-
-      <div id="grpAuthPin2" class="field hidden">
-        <label id="lblAuthPin2"></label>
-        <div class="pin-wrap">
-          <input id="authPin2" type="password" inputmode="numeric" maxlength="16" oninput="sanitizePinInput('authPin2','authPin2Count')" />
-          <span id="authPin2Count" class="pin-count">0/6-16</span>
-          <button type="button" class="icon-btn" onclick="togglePeek('authPin2')">👁</button>
-        </div>
-      </div>
-
-      <div id="authErr" class="err-text"></div>
-
-      <button id="btnAuthSubmit" class="primary" style="width:100%; padding:11px;" onclick="submitAuth()"></button>
-      <button id="btnAuthForgotPin" class="chip hidden" style="width:100%; margin-top:8px;" onclick="forgotPinFlow()"></button>
-      <button id="btnAuthSwitchAcc" class="ghost hidden" style="width:100%; margin-top:8px;" onclick="switchAccountFromAuth()"></button>
+    <div id="authSavedCard" class="card accent hidden" style="text-align:center;padding:10px;">
+      <div id="authSavedName" style="font-size:15px;font-weight:800;">-</div>
+      <div id="authSavedMeta" class="sec-title" style="margin:2px 0 0 0;font-size:12px;">-</div>
     </div>
+
+    <div id="grpAuthUser" class="field">
+      <label id="lblAuthUser" for="authUser"></label>
+      <input id="authUser" type="text" autocomplete="username" autocapitalize="none">
+    </div>
+
+    <div id="grpAuthName" class="field hidden">
+      <label id="lblAuthName" for="authName"></label>
+      <input id="authName" type="text">
+    </div>
+
+    <div id="grpAuthPw" class="field">
+      <label id="lblAuthPw" for="authPw"></label>
+      <div class="input-row">
+        <input id="authPw" type="password" autocomplete="current-password">
+        <button type="button" class="sm" onclick="togglePeek('authPw')">👁</button>
+      </div>
+    </div>
+
+    <div id="grpAuthPw2" class="field hidden">
+      <label id="lblAuthPw2" for="authPw2"></label>
+      <input id="authPw2" type="password">
+    </div>
+
+    <div id="grpAuthPin" class="field hidden">
+      <label id="lblAuthPin" for="authPin"></label>
+      <div class="input-row">
+        <input id="authPin" class="pin-input" type="password" inputmode="numeric" maxlength="16" oninput="sanitizePinInput('authPin','authPinCount')">
+        <span id="authPinCount" class="pin-cnt">0/6-16</span>
+        <button type="button" class="sm" onclick="togglePeek('authPin')">👁</button>
+      </div>
+    </div>
+
+    <div id="grpAuthPin2" class="field hidden">
+      <label id="lblAuthPin2" for="authPin2"></label>
+      <div class="input-row">
+        <input id="authPin2" class="pin-input" type="password" inputmode="numeric" maxlength="16" oninput="sanitizePinInput('authPin2','authPin2Count')">
+        <span id="authPin2Count" class="pin-cnt">0/6-16</span>
+        <button type="button" class="sm" onclick="togglePeek('authPin2')">👁</button>
+      </div>
+    </div>
+
+    <div id="authErr" class="err-text" style="margin-bottom:8px;"></div>
+
+    <button id="btnAuthSubmit" class="primary full" style="padding:11px;margin-bottom:8px;" onclick="submitAuth()"></button>
+    <button id="btnAuthForgotPin" class="chip full hidden" style="margin-bottom:8px;" onclick="forgotPinFlow()"></button>
+    <button id="btnAuthSwitchAcc" class="ghost full hidden" onclick="switchAccountFromAuth()"></button>
   </div>
 </div>
 
-<div id="configModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeConfigModal()">
-  <div class="modal-box">
-    <div class="card-hdr">
-      <h3 id="lblCfgTitle" class="sec-title">GitHub &amp; Crypto Setup</h3>
-      <button class="sm" onclick="closeConfigModal()">✕</button>
-    </div>
-    <div class="grid-2">
-      <div class="field"><label id="lblCfgOwner"></label><input id="cfgOwner" placeholder="username" /></div>
-      <div class="field"><label id="lblCfgRepo"></label><input id="cfgRepo" value="teamgg" /></div>
-    </div>
-    <div class="grid-2">
-      <div class="field"><label id="lblCfgBranch"></label><input id="cfgBranch" value="main" /></div>
-      <div class="field"><label id="lblCfgToken"></label><input id="cfgToken" type="password" placeholder="github_pat_..." /></div>
-    </div>
-    <div class="field">
-      <label>AES-256 Key (TeamGG.aes)</label>
-      <input type="file" style="padding:5px; font-size:12px; margin-bottom:4px;" onchange="loadKeyFile(event,'cfgAes')" />
-      <textarea id="cfgAes" rows="2" class="mono" placeholder="Base64 key from TeamGG.aes"></textarea>
-    </div>
-    <div class="field">
-      <label>Public Key (TeamGG_public.pem)</label>
-      <input type="file" style="padding:5px; font-size:12px; margin-bottom:4px;" onchange="loadKeyFile(event,'cfgPub')" />
-      <textarea id="cfgPub" rows="3" class="mono" placeholder="-----BEGIN PUBLIC KEY-----"></textarea>
-    </div>
-    <div class="field">
-      <label>Private Key (TeamGG_private.pem — Admin Only)</label>
-      <input type="file" style="padding:5px; font-size:12px; margin-bottom:4px;" onchange="loadKeyFile(event,'cfgPriv')" />
-      <textarea id="cfgPriv" rows="3" class="mono" placeholder="-----BEGIN PRIVATE KEY----- (kosongkan untuk User biasa)"></textarea>
-    </div>
-    <div id="cfgErr" class="err-text"></div>
-    <div class="btn-row end">
-      <button class="danger sm" onclick="clearLocalConfig()" id="btnCfgClear"></button>
-      <button class="primary sm" onclick="saveLocalConfig()" id="btnCfgSave"></button>
-    </div>
-  </div>
-</div>
-
+<!-- ==================== MAIN APP VIEW ==================== -->
 <div id="appView" class="hidden">
-  <header class="top-header">
-    <div class="brand-wrap">
-      <div class="brand-title">⚡ TeamGG v1.0.0</div>
-      <div id="hdrUserMeta" class="brand-sub">-</div>
+  <header class="app-header">
+    <div class="hdr-left">
+      <div class="hdr-brand">⚡ TeamGG v1.0.0</div>
+      <div id="hdrUserMeta" class="hdr-user">-</div>
     </div>
-    <div class="hdr-actions">
-      <span id="syncPill" class="pill">●</span>
-      <button class="icon-btn" title="Sync" onclick="triggerSync(true)">↻</button>
-      <button class="icon-btn warn" title="Lock PIN" onclick="lockToPin()">🔒</button>
-      <button class="icon-btn" title="Config" onclick="openConfigModal()">🔑</button>
+    <div class="btn-row" style="flex-wrap:nowrap;">
+      <span id="syncPill" class="pill">● ...</span>
+      <button class="sm" title="Sync" onclick="triggerSync(true)">↻</button>
+      <button class="sm warn" title="Lock PIN" onclick="lockToPin()">🔒</button>
     </div>
   </header>
 
-  <main class="container">
+  <main class="app-main">
+    <!-- PAGE: DASHBOARD -->
     <section id="pageDashboard">
       <div class="kpi-grid">
         <div class="kpi-card">
-          <div id="lblKpiActive" class="kpi-lbl"></div>
+          <div id="lblKpiActive" class="muted"></div>
           <div id="kpiActive" class="kpi-val" style="color:var(--accent);">0</div>
         </div>
-        <div class="kpi-card err">
-          <div id="lblKpiOverdue" class="kpi-lbl"></div>
+        <div class="kpi-card k-overdue">
+          <div id="lblKpiOverdue" class="muted"></div>
           <div id="kpiOverdue" class="kpi-val" style="color:var(--err);">0</div>
         </div>
-        <div class="kpi-card warn">
-          <div id="lblKpiCancel" class="kpi-lbl"></div>
+        <div class="kpi-card k-cancel">
+          <div id="lblKpiCancel" class="muted"></div>
           <div id="kpiCancel" class="kpi-val" style="color:var(--warn);">0</div>
         </div>
-        <div class="kpi-card accent2">
-          <div id="lblKpiLogged" class="kpi-lbl"></div>
-          <div id="kpiLogged" class="kpi-val mono" style="color:var(--accent2); font-size:19px;">00:00:00</div>
+        <div class="kpi-card k-logged">
+          <div id="lblKpiLogged" class="muted"></div>
+          <div id="kpiLogged" class="kpi-val mono" style="color:var(--accent2);font-size:18px;">00:00:00</div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-hdr">
-          <h3 id="lblDashUrgent" class="sec-title"></h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div id="lblDashUrgent" class="sec-title" style="margin:0;"></div>
           <button id="btnDashToTasks" class="chip" onclick="switchPage('tasks')"></button>
         </div>
         <div id="dashUrgentList"></div>
       </div>
 
       <div class="card">
-        <div class="card-hdr">
-          <h3 id="lblDashNews" class="sec-title"></h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+          <div id="lblDashNews" class="sec-title" style="margin:0;"></div>
           <button id="btnDashToNews" class="chip" onclick="switchPage('news')"></button>
         </div>
         <div id="dashNewsList"></div>
       </div>
     </section>
 
+    <!-- PAGE: TASKS -->
     <section id="pageTasks" class="hidden">
-      <div class="card">
-        <div class="field">
-          <input id="taskSearch" oninput="renderTaskList()" />
+      <div class="card" style="padding:10px;">
+        <div class="field" style="margin-bottom:8px;">
+          <input id="taskSearch" type="text" oninput="renderTaskList()">
         </div>
-        <div class="btn-row" style="justify-content:space-between;">
-          <div class="btn-row" style="flex:1;">
-            <select id="taskFilter" style="width:auto; min-width:120px; padding:7px 10px;" onchange="renderTaskList()">
-              <option value="all"></option>
-              <option value="mine"></option>
-            </select>
-            <button id="btnTaskViewMode" class="sm" onclick="toggleTaskViewMode()">▦ Table</button>
-          </div>
+        <div class="btn-row">
+          <select id="taskFilter" style="flex:1;min-width:110px;" onchange="renderTaskList()">
+            <option value="all"></option>
+            <option value="mine"></option>
+          </select>
+          <button id="btnTaskViewMode" class="sm" onclick="toggleTaskViewMode()"></button>
           <button id="btnNewTask" class="primary sm" onclick="openTaskModal(null)"></button>
         </div>
       </div>
@@ -636,77 +457,79 @@
       <div id="taskListContainer"></div>
     </section>
 
+    <!-- PAGE: FOCUS HUB -->
     <section id="pageFocus" class="hidden">
-      <div class="card accent-border">
+      <div class="card">
         <div class="btn-row grow" style="margin-bottom:12px;">
           <button id="btnModePomo" class="primary" onclick="setFocusMode('pomodoro')"></button>
           <button id="btnModeSw" onclick="setFocusMode('stopwatch')"></button>
         </div>
 
         <div class="field">
-          <label id="lblFocusSelect"></label>
+          <label id="lblFocusSelect" for="focusTaskSel"></label>
           <select id="focusTaskSel" onchange="onFocusTaskChanged()"></select>
         </div>
 
         <div class="ring-wrap">
-          <svg class="ring-svg" viewBox="0 0 240 240">
+          <svg class="ring-svg" viewBox="0 0 230 230">
             <defs>
               <linearGradient id="ringGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-                <stop id="ringGrad1" offset="0%" stop-color="#00E5FF" />
-                <stop id="ringGrad2" offset="100%" stop-color="#8B5CF6" />
+                <stop id="ringGrad1" offset="0%" stop-color="#4D7C52"/>
+                <stop id="ringGrad2" offset="100%" stop-color="#6B8E4E"/>
               </linearGradient>
             </defs>
-            <circle cx="120" cy="120" r="98" fill="none" stroke="var(--accent)" stroke-opacity="0.16" stroke-width="18"></circle>
-            <circle cx="120" cy="120" r="98" fill="none" stroke="var(--border)" stroke-width="10"></circle>
-            <circle id="ringProgress" cx="120" cy="120" r="98" fill="none" stroke="url(#ringGrad)" stroke-width="10"
-              stroke-linecap="round" stroke-dasharray="615.75" stroke-dashoffset="0"
-              transform="rotate(-90 120 120)"></circle>
-            <text id="ringPhase" x="120" y="84" text-anchor="middle" fill="var(--accent)" font-size="11" font-weight="700">FOCUS</text>
-            <text id="ringTime" x="120" y="130" text-anchor="middle" fill="var(--text)" font-family="Consolas, monospace" font-size="34" font-weight="800">25:00</text>
-            <text id="ringTask" x="120" y="160" text-anchor="middle" fill="var(--muted)" font-size="11">-</text>
+            <circle cx="115" cy="115" r="98" fill="none" stroke="var(--border)" stroke-width="11"/>
+            <circle id="ringProgress" cx="115" cy="115" r="98" fill="none" stroke="url(#ringGrad)"
+              stroke-width="11" stroke-linecap="round" transform="rotate(-90 115 115)"
+              stroke-dasharray="615.75" stroke-dashoffset="0"/>
+            <text id="ringPhase" x="115" y="76" text-anchor="middle" fill="#4D7C52" font-size="11" font-weight="800">FASE FOKUS</text>
+            <text id="ringTime" x="115" y="124" text-anchor="middle" fill="var(--text)" font-family="Consolas,monospace" font-size="36" font-weight="800">25:00</text>
+            <text id="ringTask" x="115" y="156" text-anchor="middle" fill="var(--muted)" font-size="11">-</text>
           </svg>
-          <div id="focusCycleLbl" style="color:var(--accent2); font-weight:700; font-size:13px;"></div>
         </div>
+
+        <div id="focusCycleLbl" style="text-align:center;color:var(--accent2);font-weight:700;font-size:13px;margin-bottom:12px;"></div>
 
         <div class="btn-row grow" style="margin-bottom:8px;">
           <button id="btnFocusStart" class="primary" onclick="focusToggleStartPause()"></button>
           <button id="btnFocusLog" class="success" onclick="focusLogAndStop()"></button>
         </div>
         <div class="btn-row grow">
-          <button id="btnFocusReset" onclick="focusReset()"></button>
+          <button id="btnFocusReset" onclick="focusReset(true)"></button>
           <button id="btnFocusSkip" onclick="focusSkipPhase()"></button>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-hdr">
-          <h3 id="lblRecentLogs" class="sec-title"></h3>
-        </div>
+        <div id="lblRecentLogs" class="sec-title"></div>
         <div id="timelogList"></div>
       </div>
     </section>
 
+    <!-- PAGE: TEAM NEWS -->
     <section id="pageNews" class="hidden">
-      <div class="card-hdr" style="padding:0 4px;">
-        <h3 id="lblNewsHdr" class="sec-title"></h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div id="lblNewsHdr" class="sec-title" style="margin:0;"></div>
         <button id="btnNewNews" class="primary sm hidden" onclick="openNewsModal(null)"></button>
       </div>
       <div id="newsFeedList"></div>
     </section>
 
+    <!-- PAGE: USER MANAGER (ADMIN ONLY) -->
     <section id="pageUsers" class="hidden">
-      <div class="card-hdr" style="padding:0 4px;">
-        <h3 id="lblUsersHdr" class="sec-title"></h3>
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+        <div id="lblUsersHdr" class="sec-title" style="margin:0;"></div>
         <button id="btnAddUser" class="primary sm" onclick="openAddUserModal()"></button>
       </div>
       <div id="usersList"></div>
     </section>
 
+    <!-- PAGE: SETTINGS -->
     <section id="pageSettings" class="hidden">
       <div class="card">
-        <div class="card-hdr"><h3 id="lblSetTheme" class="sec-title"></h3></div>
+        <div id="lblSetTheme" class="sec-title"></div>
         <div class="field">
-          <label id="lblSetThemePick"></label>
+          <label id="lblSetThemePick" for="setThemeSel"></label>
           <select id="setThemeSel" onchange="onThemeSelectChange()">
             <option value="dark_contrast"></option>
             <option value="light_contrast"></option>
@@ -715,82 +538,90 @@
             <option value="custom"></option>
           </select>
         </div>
-        <div id="customThemeBox" class="grid-3 hidden" style="margin-top:8px;">
-          <div class="field"><label id="lblCustBg"></label><input type="color" id="custBg" oninput="onCustomColorInput('bg',this.value)" style="height:38px;padding:3px;" /></div>
-          <div class="field"><label id="lblCustSurface"></label><input type="color" id="custSurface" oninput="onCustomColorInput('surface',this.value)" style="height:38px;padding:3px;" /></div>
-          <div class="field"><label id="lblCustInput"></label><input type="color" id="custInput" oninput="onCustomColorInput('input',this.value)" style="height:38px;padding:3px;" /></div>
-          <div class="field"><label id="lblCustText"></label><input type="color" id="custText" oninput="onCustomColorInput('text',this.value)" style="height:38px;padding:3px;" /></div>
-          <div class="field"><label id="lblCustAccent"></label><input type="color" id="custAccent" oninput="onCustomColorInput('accent',this.value)" style="height:38px;padding:3px;" /></div>
-          <div class="field"><label id="lblCustAccent2"></label><input type="color" id="custAccent2" oninput="onCustomColorInput('accent2',this.value)" style="height:38px;padding:3px;" /></div>
+        <div id="customThemeBox" class="grid-3 hidden">
+          <div class="color-item"><label id="lblCustBg" class="muted"></label><input id="custBg" type="color" oninput="onCustomColorInput('bg', this.value)"></div>
+          <div class="color-item"><label id="lblCustSurface" class="muted"></label><input id="custSurface" type="color" oninput="onCustomColorInput('surface', this.value)"></div>
+          <div class="color-item"><label id="lblCustInput" class="muted"></label><input id="custInput" type="color" oninput="onCustomColorInput('input', this.value)"></div>
+          <div class="color-item"><label id="lblCustText" class="muted"></label><input id="custText" type="color" oninput="onCustomColorInput('text', this.value)"></div>
+          <div class="color-item"><label id="lblCustAccent" class="muted"></label><input id="custAccent" type="color" oninput="onCustomColorInput('accent', this.value)"></div>
+          <div class="color-item"><label id="lblCustAccent2" class="muted"></label><input id="custAccent2" type="color" oninput="onCustomColorInput('accent2', this.value)"></div>
         </div>
       </div>
 
       <div class="card">
-        <div class="card-hdr">
-          <h3 id="lblSetCols" class="sec-title"></h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <div id="lblSetCols" class="sec-title" style="margin:0;"></div>
           <button id="btnColReset" class="chip" onclick="resetColumnOrder()"></button>
         </div>
         <div id="lblSetColsHint" class="muted" style="margin-bottom:8px;"></div>
-        <div id="colOrderList" class="col-list"></div>
+        <div id="colOrderList"></div>
       </div>
 
       <div class="card">
-        <div class="card-hdr"><h3 id="lblSetPinSec" class="sec-title"></h3></div>
+        <div id="lblSetPinSec" class="sec-title"></div>
         <div class="field">
-          <label id="lblSetPinOld"></label>
-          <input id="setPinOld" type="password" />
+          <label id="lblSetPinOld" for="setPinOld"></label>
+          <input id="setPinOld" type="password">
         </div>
         <div class="field">
-          <label id="lblSetPinNew"></label>
-          <div class="pin-wrap">
-            <input id="setPinNew" type="password" inputmode="numeric" maxlength="16" oninput="sanitizePinInput('setPinNew','setPinNewCnt')" />
-            <span id="setPinNewCnt" class="pin-count">0/6-16</span>
-            <button type="button" class="icon-btn" onclick="togglePeek('setPinNew')">👁</button>
+          <label id="lblSetPinNew" for="setPinNew"></label>
+          <div class="input-row">
+            <input id="setPinNew" class="pin-input" type="password" inputmode="numeric" maxlength="16" oninput="sanitizePinInput('setPinNew','setPinNewCnt')">
+            <span id="setPinNewCnt" class="pin-cnt">0/6-16</span>
+            <button type="button" class="sm" onclick="togglePeek('setPinNew')">👁</button>
           </div>
         </div>
         <div class="field">
-          <label id="lblSetPinNew2"></label>
-          <div class="pin-wrap">
-            <input id="setPinNew2" type="password" inputmode="numeric" maxlength="16" oninput="sanitizePinInput('setPinNew2','setPinNew2Cnt')" />
-            <span id="setPinNew2Cnt" class="pin-count">0/6-16</span>
-            <button type="button" class="icon-btn" onclick="togglePeek('setPinNew2')">👁</button>
+          <label id="lblSetPinNew2" for="setPinNew2"></label>
+          <div class="input-row">
+            <input id="setPinNew2" class="pin-input" type="password" inputmode="numeric" maxlength="16" oninput="sanitizePinInput('setPinNew2','setPinNew2Cnt')">
+            <span id="setPinNew2Cnt" class="pin-cnt">0/6-16</span>
+            <button type="button" class="sm" onclick="togglePeek('setPinNew2')">👁</button>
           </div>
         </div>
-        <button id="btnChangePin" class="warn" style="width:100%;" onclick="changePersonalPin()"></button>
+        <button id="btnChangePin" class="warn full" onclick="changePersonalPin()"></button>
       </div>
 
       <div class="card">
-        <div class="card-hdr"><h3 id="lblSetAppSec" class="sec-title"></h3></div>
+        <div id="lblSetAppSec" class="sec-title"></div>
         <div class="grid-2">
           <div class="field">
-            <label id="lblSetLang"></label>
+            <label id="lblSetLang" for="setLangSel"></label>
             <select id="setLangSel" onchange="onLangSelectChange()">
               <option value="id">Bahasa Indonesia (ID)</option>
               <option value="en">English (EN)</option>
             </select>
           </div>
           <div class="field">
-            <label id="lblSetSyncSec"></label>
-            <input id="setSyncSec" type="number" min="5" max="300" value="10" />
+            <label id="lblSetSyncSec" for="setSyncSec"></label>
+            <input id="setSyncSec" type="number" min="5" max="300" value="10">
+          </div>
+          <div class="field">
+            <label id="lblPomoFocus" for="setPomoFocus"></label>
+            <input id="setPomoFocus" type="number" min="1" max="180" value="25">
+          </div>
+          <div class="field">
+            <label id="lblPomoShort" for="setPomoShort"></label>
+            <input id="setPomoShort" type="number" min="1" max="60" value="5">
+          </div>
+          <div class="field">
+            <label id="lblPomoLong" for="setPomoLong"></label>
+            <input id="setPomoLong" type="number" min="1" max="90" value="15">
+          </div>
+          <div class="field">
+            <label id="lblPomoCycles" for="setPomoCycles"></label>
+            <input id="setPomoCycles" type="number" min="1" max="12" value="4">
           </div>
         </div>
-        <div class="grid-2">
-          <div class="field"><label id="lblPomoFocus"></label><input id="setPomoFocus" type="number" min="1" max="180" value="25" /></div>
-          <div class="field"><label id="lblPomoShort"></label><input id="setPomoShort" type="number" min="1" max="60" value="5" /></div>
-          <div class="field"><label id="lblPomoLong"></label><input id="setPomoLong" type="number" min="1" max="90" value="15" /></div>
-          <div class="field"><label id="lblPomoCycles"></label><input id="setPomoCycles" type="number" min="1" max="12" value="4" /></div>
-        </div>
-        <div class="field" style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:6px;">
-          <label for="setSoundAlerts" style="display:flex;align-items:center;gap:8px;margin:0;cursor:pointer;">
-            <input id="setSoundAlerts" type="checkbox" style="width:18px;height:18px;" onchange="onSoundToggleChange()" />
-            <span id="lblSetSound"></span>
-          </label>
-          <button type="button" id="btnTestSound" class="chip" onclick="testWebSound()"></button>
-        </div>
-        <div class="btn-row grow" style="margin-top:8px;">
-          <button id="btnSaveSettings" class="primary" onclick="savePreferences()"></button>
-        </div>
-        <div class="btn-row grow" style="margin-top:8px;">
+
+        <label class="check-row">
+          <input id="setSoundAlerts" type="checkbox" checked onchange="onSoundToggleChange()">
+          <span id="lblSetSound"></span>
+        </label>
+        <button id="btnTestSound" class="chip full" style="margin-bottom:10px;" onclick="testWebSound()"></button>
+        <button id="btnSaveSettings" class="primary full" style="margin-bottom:8px;" onclick="savePreferences()"></button>
+        <button id="btnInstallPwa" class="success full hidden" style="margin-bottom:8px;" onclick="installPwaApp()"></button>
+        <div class="btn-row grow">
           <button id="btnOpenCfgFromSet" onclick="openConfigModal()"></button>
           <button id="btnLogoutFromSet" class="danger" onclick="logoutAccount()"></button>
         </div>
@@ -798,7 +629,7 @@
     </section>
   </main>
 
-  <nav class="bottom-nav">
+  <nav class="bnav">
     <button id="bnavDashboard" class="bnav-btn active" onclick="switchPage('dashboard')">
       <span class="ico">📊</span><span id="lblNavDash"></span>
     </button>
@@ -820,34 +651,107 @@
   </nav>
 </div>
 
-<div id="taskModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeTaskModal()">
-  <div class="modal-box">
-    <div class="card-hdr">
-      <h3 id="tmTitle" class="sec-title"></h3>
-      <button class="sm" onclick="closeTaskModal()">✕</button>
+<!-- ==================== MODAL: GITHUB & KEYS CONFIG ==================== -->
+<div id="configModal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <div id="lblCfgTitle" class="sec-title" style="margin:0;"></div>
+      <button class="sm" onclick="closeConfigModal()">✕</button>
     </div>
-    <div id="tmLockBanner" class="banner lock hidden"></div>
-    <div id="tmCancelBanner" class="banner cancel hidden"></div>
-
-    <div class="field"><label id="lblTmTitle"></label><input id="tmInTitle" /></div>
-    <div class="field"><label id="lblTmDesc"></label><textarea id="tmInDesc" rows="3"></textarea></div>
 
     <div class="grid-2">
-      <div class="field"><label id="lblTmAssignee"></label><select id="tmInAssignee"></select></div>
-      <div class="field"><label id="lblTmPriority"></label><select id="tmInPriority"></select></div>
-      <div class="field"><label id="lblTmCategory"></label><input id="tmInCategory" placeholder="General" /></div>
-      <div class="field"><label id="lblTmStatus"></label><select id="tmInStatus"></select></div>
+      <div class="field">
+        <label id="lblCfgOwner" for="cfgOwner"></label>
+        <input id="cfgOwner" type="text" placeholder="username-github">
+      </div>
+      <div class="field">
+        <label id="lblCfgRepo" for="cfgRepo"></label>
+        <input id="cfgRepo" type="text" placeholder="teamgg">
+      </div>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label id="lblCfgBranch" for="cfgBranch"></label>
+        <input id="cfgBranch" type="text" placeholder="main">
+      </div>
+      <div class="field">
+        <label id="lblCfgToken" for="cfgToken"></label>
+        <input id="cfgToken" type="password" placeholder="github_pat_...">
+      </div>
     </div>
 
     <div class="field">
-      <label id="lblTmDeadline"></label>
-      <input id="tmInDeadline" type="datetime-local" onfocus="prioritizeCurrentDateTime(this)" />
+      <label for="cfgAes">TeamGG.aes (Base64 32-byte) <input type="file" style="width:auto;padding:2px;font-size:11px;" onchange="loadKeyFile(event,'cfgAes')"></label>
+      <textarea id="cfgAes" class="mono" style="min-height:48px;font-size:11px;"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="cfgPub">TeamGG_public.pem <input type="file" style="width:auto;padding:2px;font-size:11px;" onchange="loadKeyFile(event,'cfgPub')"></label>
+      <textarea id="cfgPub" class="mono" style="min-height:68px;font-size:11px;"></textarea>
+    </div>
+
+    <div class="field">
+      <label for="cfgPriv">TeamGG_private.pem (Admin only) <input type="file" style="width:auto;padding:2px;font-size:11px;" onchange="loadKeyFile(event,'cfgPriv')"></label>
+      <textarea id="cfgPriv" class="mono" style="min-height:68px;font-size:11px;"></textarea>
+    </div>
+
+    <div id="cfgErr" class="err-text" style="margin-bottom:8px;"></div>
+    <div class="btn-row grow">
+      <button id="btnCfgClear" class="danger" onclick="clearLocalConfig()"></button>
+      <button id="btnCfgSave" class="primary" onclick="saveLocalConfig()"></button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== MODAL: TASK EDITOR ==================== -->
+<div id="taskModal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <div id="tmTitle" class="sec-title" style="margin:0;"></div>
+      <button class="sm" onclick="closeTaskModal()">✕</button>
+    </div>
+
+    <div id="tmLockBanner" class="banner-lock hidden"></div>
+    <div id="tmCancelBanner" class="banner-cancel hidden"></div>
+
+    <div class="field">
+      <label id="lblTmTitle" for="tmInTitle"></label>
+      <input id="tmInTitle" type="text">
+    </div>
+
+    <div class="field">
+      <label id="lblTmDesc" for="tmInDesc"></label>
+      <textarea id="tmInDesc"></textarea>
+    </div>
+
+    <div class="grid-2">
+      <div class="field">
+        <label id="lblTmAssignee" for="tmInAssignee"></label>
+        <select id="tmInAssignee"></select>
+      </div>
+      <div class="field">
+        <label id="lblTmPriority" for="tmInPriority"></label>
+        <select id="tmInPriority"></select>
+      </div>
+      <div class="field">
+        <label id="lblTmCategory" for="tmInCategory"></label>
+        <input id="tmInCategory" type="text" placeholder="General / Dev / Ops">
+      </div>
+      <div class="field">
+        <label id="lblTmStatus" for="tmInStatus"></label>
+        <select id="tmInStatus"></select>
+      </div>
+    </div>
+
+    <div class="field">
+      <label id="lblTmDeadline" for="tmInDeadline"></label>
+      <input id="tmInDeadline" type="datetime-local" onfocus="prioritizeCurrentDateTime(this)" onclick="prioritizeCurrentDateTime(this)">
       <div class="btn-row" style="margin-top:6px;">
-        <button type="button" class="chip" onclick="setDeadlineOffset(0)" id="btnDtNow"></button>
-        <button type="button" class="chip" onclick="setDeadlineOffset(900)">+15m</button>
-        <button type="button" class="chip" onclick="setDeadlineOffset(3600)" id="btnDt1h"></button>
-        <button type="button" class="chip" onclick="setDeadlineOffset(10800)" id="btnDt3h"></button>
-        <button type="button" class="chip" onclick="setDeadlineOffset(86400)" id="btnDt1d"></button>
+        <button id="btnDtNow" type="button" class="chip" onclick="setDeadlineOffset(0)"></button>
+        <button id="btnDt1h" type="button" class="chip" onclick="setDeadlineOffset(3600)"></button>
+        <button id="btnDt3h" type="button" class="chip" onclick="setDeadlineOffset(10800)"></button>
+        <button id="btnDt1d" type="button" class="chip" onclick="setDeadlineOffset(86400)"></button>
       </div>
     </div>
 
@@ -855,62 +759,85 @@
       <button id="btnTmSave" class="primary" onclick="saveTaskFromModal()"></button>
       <button id="btnTmFocus" class="success hidden" onclick="jumpToFocusFromModal()"></button>
     </div>
-    <div class="btn-row grow" style="margin-bottom:6px;">
+    <div class="btn-row grow" style="margin-bottom:8px;">
       <button id="btnTmReqCancel" class="warn hidden" onclick="requestCancelFromModal()"></button>
       <button id="btnTmRevokeCancel" class="hidden" onclick="revokeCancelFromModal()"></button>
-    </div>
-    <div class="btn-row grow">
       <button id="btnTmApproveDel" class="danger hidden" onclick="approveDeleteFromModal()"></button>
       <button id="btnTmRejectDel" class="warn hidden" onclick="rejectCancelFromModal()"></button>
-      <button id="btnTmDirectDel" class="danger hidden" onclick="directDeleteFromModal()"></button>
     </div>
+    <button id="btnTmDirectDel" class="danger full hidden" onclick="directDeleteFromModal()"></button>
   </div>
 </div>
 
-<div id="newsModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeNewsModal()">
-  <div class="modal-box">
-    <div class="card-hdr">
-      <h3 id="nmHeader" class="sec-title"></h3>
+<!-- ==================== MODAL: NEWS EDITOR (ADMIN) ==================== -->
+<div id="newsModal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <div id="nmHeader" class="sec-title" style="margin:0;"></div>
       <button class="sm" onclick="closeNewsModal()">✕</button>
     </div>
-    <div class="field"><label id="lblNmTitle"></label><input id="nmTitle" /></div>
-    <div class="field"><label id="lblNmContent"></label><textarea id="nmContent" rows="5"></textarea></div>
-    <div class="field" style="display:flex;align-items:center;gap:8px;">
-      <input id="nmPinned" type="checkbox" style="width:18px;height:18px;" />
-      <label id="lblNmPinned" for="nmPinned" style="margin:0;"></label>
+    <div class="field">
+      <label id="lblNmTitle" for="nmTitle"></label>
+      <input id="nmTitle" type="text">
     </div>
-    <div class="btn-row end">
-      <button id="btnNmDel" class="danger sm hidden" onclick="deleteNewsFromModal()"></button>
-      <button id="btnNmSave" class="primary sm" onclick="saveNewsFromModal()"></button>
+    <div class="field">
+      <label id="lblNmContent" for="nmContent"></label>
+      <textarea id="nmContent" style="min-height:110px;"></textarea>
+    </div>
+    <label class="check-row">
+      <input id="nmPinned" type="checkbox">
+      <span id="lblNmPinned"></span>
+    </label>
+    <div class="btn-row grow" style="margin-top:10px;">
+      <button id="btnNmDel" class="danger hidden" onclick="deleteNewsFromModal()"></button>
+      <button id="btnNmSave" class="primary" onclick="saveNewsFromModal()"></button>
     </div>
   </div>
 </div>
 
-<div id="addUserModal" class="modal-backdrop hidden" onclick="if(event.target===this) closeAddUserModal()">
-  <div class="modal-box">
-    <div class="card-hdr">
-      <h3 id="auHeader" class="sec-title"></h3>
+<!-- ==================== MODAL: ADD USER (ADMIN) ==================== -->
+<div id="addUserModal" class="modal-backdrop hidden">
+  <div class="modal-card">
+    <div class="modal-hdr">
+      <div id="auHeader" class="sec-title" style="margin:0;"></div>
       <button class="sm" onclick="closeAddUserModal()">✕</button>
     </div>
-    <div class="field"><label id="lblAuUser"></label><input id="auUser" placeholder="budi_dev" /></div>
-    <div class="field"><label id="lblAuName"></label><input id="auName" placeholder="Budi Santoso" /></div>
     <div class="field">
-      <label id="lblAuRole"></label>
+      <label id="lblAuUser" for="auUser"></label>
+      <input id="auUser" type="text" autocapitalize="none" placeholder="budi_dev">
+    </div>
+    <div class="field">
+      <label id="lblAuName" for="auName"></label>
+      <input id="auName" type="text" placeholder="Budi Santoso">
+    </div>
+    <div class="field">
+      <label id="lblAuRole" for="auRole"></label>
       <select id="auRole">
         <option value="user">USER</option>
         <option value="admin">ADMIN</option>
       </select>
     </div>
-    <div class="field"><label id="lblAuPw"></label><input id="auPw" type="password" /></div>
-    <div class="field"><label id="lblAuPw2"></label><input id="auPw2" type="password" /></div>
-    <div class="field"><label id="lblAuAdminPw"></label><input id="auAdminPw" type="password" /></div>
-    <div id="auErr" class="err-text"></div>
-    <div class="btn-row end">
-      <button class="sm" onclick="closeAddUserModal()" id="btnAuCancel"></button>
-      <button class="primary sm" onclick="submitAddUser()" id="btnAuSave"></button>
+    <div class="field">
+      <label id="lblAuPw" for="auPw"></label>
+      <input id="auPw" type="password">
+    </div>
+    <div class="field">
+      <label id="lblAuPw2" for="auPw2"></label>
+      <input id="auPw2" type="password">
+    </div>
+    <div class="field">
+      <label id="lblAuAdminPw" for="auAdminPw"></label>
+      <input id="auAdminPw" type="password">
+    </div>
+    <div id="auErr" class="err-text" style="margin-bottom:8px;"></div>
+    <div class="btn-row grow">
+      <button id="btnAuCancel" onclick="closeAddUserModal()"></button>
+      <button id="btnAuSave" class="primary" onclick="submitAddUser()"></button>
     </div>
   </div>
 </div>
+
+<div id="toastBox" class="hidden"></div>
 
 <script>
 const APP_NAME = "GembalGembul by.mryo";
@@ -920,6 +847,9 @@ const PBKDF2_ITERATIONS = 100000;
 const PIN_MIN_LEN = 6;
 const PIN_MAX_LEN = 16;
 
+const DEFAULT_THEME_KEY = "matcha_matte";
+const PREF_SCHEMA_VER = 2;
+
 const STORAGE_CFG_KEY = "teamgg_web_cfg_v1";
 const STORAGE_PREF_KEY = "teamgg_web_pref_v1";
 const STORAGE_CACHE_KEY = "teamgg_web_cache_v1";
@@ -927,7 +857,6 @@ const STORAGE_CACHE_KEY = "teamgg_web_cache_v1";
 const DEFAULT_TASK_COLUMNS = [
   "countdown", "deadline", "status", "assignee", "title", "priority", "logged", "cancel"
 ];
-
 const COLUMN_I18N_KEY = {
   countdown: "col_countdown",
   deadline: "col_deadline",
@@ -942,9 +871,25 @@ const COLUMN_I18N_KEY = {
 const I18N = {
   id: {
     app_subtitle: "Manajemen Tugas & Waktu Terenkripsi",
-    nav_dashboard: "Home", nav_tasks: "Tugas", nav_focus: "Focus",
-    nav_news: "Berita", nav_users: "User", nav_settings: "Setelan",
-    role_admin: "ADMIN", role_user: "USER", all_team: "Semua Tim",
+    nav_dashboard: "Beranda",
+    nav_tasks: "Tugas",
+    nav_focus: "Fokus",
+    nav_news: "Berita",
+    nav_users: "Pengguna",
+    nav_settings: "Setelan",
+
+    role_admin: "ADMIN",
+    role_user: "USER",
+    all_team: "Semua Tim",
+
+    cfg_title: "Konfigurasi GitHub & Kunci (Lokal Browser)",
+    cfg_owner: "GitHub Owner / Username",
+    cfg_repo: "Nama Repositori",
+    cfg_branch: "Branch",
+    cfg_token: "Fine-Grained PAT Token",
+    cfg_clear: "Hapus Config",
+    cfg_save: "Simpan & Sinkron",
+    cfg_clear_confirm: "Hapus konfigurasi GitHub, kunci, dan cache dari browser ini?",
 
     login_title: "Masuk ke Perangkat",
     login_subtitle: "Masukkan Username & Password akun Anda untuk menghubungkan perangkat ini.",
@@ -954,50 +899,96 @@ const I18N = {
     pin_lock_subtitle: "Masukkan PIN pribadi Anda (6–16 digit angka) untuk membuka ruang kerja.",
     pin_setup_title: "Atur PIN Lock Wajib",
     pin_setup_subtitle: "Setiap pengguna wajib memiliki PIN pribadi (6–16 digit angka) untuk kunci layar.",
-    lbl_username: "Username", lbl_display_name: "Nama Tampilan",
-    lbl_password: "Password", lbl_confirm_password: "Konfirmasi Password",
-    lbl_pin: "PIN Lock (6–16 digit angka)", lbl_confirm_pin: "Konfirmasi PIN",
-    lbl_role: "Peran", pin_placeholder: "6–16 digit angka...",
-    btn_login: "Masuk ke Perangkat", btn_unlock: "🔓 Buka Kunci",
-    btn_save_pin: "Simpan PIN & Masuk", btn_forgot_pin: "Lupa PIN? (Reset via Password)",
-    btn_switch_account: "🚪 Logout / Ganti Username", btn_create_super_admin: "Buat Super Admin & Mulai",
-    btn_retry_sync: "↻ Sync",
+    lbl_username: "Username",
+    lbl_display_name: "Nama Tampilan",
+    lbl_password: "Password",
+    lbl_confirm_password: "Konfirmasi Password",
+    lbl_pin: "PIN Lock (6–16 digit angka)",
+    lbl_confirm_pin: "Konfirmasi PIN",
+    lbl_role: "Peran",
+    pin_placeholder: "Masukkan 6–16 digit angka...",
+    btn_login: "Masuk ke Perangkat",
+    btn_unlock: "🔓 Buka Kunci",
+    btn_save_pin: "Simpan PIN & Masuk",
+    btn_forgot_pin: "Lupa PIN? (Reset via Password)",
+    btn_switch_account: "🚪 Logout / Ganti Username",
+    btn_create_super_admin: "Buat Super Admin & Mulai",
+    btn_retry_sync: "↻ Cek Cloud",
+    btn_see_all: "Lihat Semua",
+    btn_cfg_github: "🔑 Config GitHub",
+    btn_logout: "🚪 Logout",
+    btn_install_pwa: "📲 Install Aplikasi ke Layar Utama",
+    pwa_installed_ok: "TeamGG berhasil dipasang ke layar utama.",
 
+    err_need_config: "Lengkapi Config GitHub & Kunci terlebih dahulu.",
     err_empty_fields: "Semua kolom wajib diisi.",
     err_deadline_empty: "Silakan pilih Tanggal & Jam Tenggat terlebih dahulu.",
     err_pw_mismatch: "Konfirmasi password tidak cocok.",
     err_pw_short: "Password minimal 6 karakter.",
     err_pin_mismatch: "Konfirmasi PIN tidak cocok.",
     err_pin_invalid: "PIN harus kombinasi angka saja (6 hingga 16 digit).",
-    err_username_invalid: "Username 3-32 karakter (huruf, angka, _, -).",
+    err_username_invalid: "Username 3-32 karakter: huruf, angka, garis bawah (_), atau strip (-).",
     err_invalid_login: "Username atau password salah, atau akun dinonaktifkan.",
     err_invalid_pin: "PIN salah. Silakan coba lagi.",
-    err_no_priv_key_setup: "Inisialisasi Admin pertama memerlukan TeamGG_private.pem di Config.",
-    err_no_priv_key_admin: "Aksi Admin memerlukan TeamGG_private.pem di perangkat ini.",
-    err_need_config: "Buka tombol 🔑 Config untuk mengisi GitHub Token & Kunci terlebih dahulu.",
+    err_no_priv_key_setup: "Inisialisasi Admin pertama wajib memasukkan TeamGG_private.pem di Config.",
+    err_no_priv_key_admin: "Aksi Admin memerlukan TeamGG_private.pem di Config perangkat ini.",
     forgot_pin_prompt: "Masukkan Password akun @{username} untuk mereset PIN Lock:",
     forgot_pin_wrong_pw: "Password akun tidak valid.",
 
-    dash_active_tasks: "Tugas Aktif", dash_overdue: "Terlewat",
-    dash_pending_cancel: "Status Batalkan", dash_logged_total: "Total Waktu Kerja",
-    dash_recent_news: "Berita & Pengumuman Terbaru", dash_my_urgent: "Tugas Prioritas & Tenggat Terdekat",
-    dash_empty_tasks: "Tidak ada tugas aktif saat ini.", btn_see_all: "Lihat Semua →",
+    dash_active_tasks: "Tugas Aktif",
+    dash_overdue: "Melewati Tenggat",
+    dash_pending_cancel: "Status Batalkan",
+    dash_logged_total: "Total Waktu Kerja",
+    dash_recent_news: "Berita & Pengumuman Terbaru",
+    dash_my_urgent: "Tugas Prioritas & Tenggat Terdekat",
+    dash_empty_tasks: "Tidak ada tugas aktif saat ini.",
 
-    tab_active: "Aktif", tab_approval: "Batalkan", tab_completed: "Selesai",
-    col_priority: "Priority", col_deadline: "Deadline", col_title: "Task Title",
-    col_assignee: "Assignee", col_status: "Status", col_logged: "Logged Time",
-    col_countdown: "Countdown", col_approval: "Batalkan",
-    prio_low: "Rendah", prio_medium: "Sedang", prio_high: "Tinggi", prio_urgent: "Mendesak",
-    cancel_badge: "Batalkan", cancel_rejected_badge: "Ditolak",
-    cd_overdue: "TERLEWAT", cd_done: "Selesai",
+    tab_active: "Aktif",
+    tab_approval: "Batalkan",
+    tab_completed: "Selesai",
+    view_cards: "⊞ Kartu",
+    view_table: "☰ Tabel",
+    search_placeholder: "Cari judul tugas, kategori, atau penanggung jawab...",
+    filter_all: "Semua Tim",
+    filter_mine: "Tugas Saya",
+    btn_new_task: "+ Tugas",
 
-    panel_new_task: "Buat Tugas Baru", panel_edit_task: "Detail & Edit Tugas",
-    btn_new_task: "+ Tugas", btn_save_task: "Simpan Tugas", btn_start_focus: "▶ Focus Timer",
-    btn_request_cancel: "Batalkan", btn_revoke_cancel: "Tarik Batalkan",
-    btn_delete_direct: "Hapus Permanen", btn_approve_delete: "Setujui Hapus", btn_reject_delete: "Tolak",
-    lbl_task_title: "Judul Tugas", lbl_task_desc: "Deskripsi / Catatan",
-    lbl_task_assignee: "Ditugaskan Ke", lbl_task_priority: "Prioritas",
-    lbl_task_category: "Kategori", lbl_task_deadline: "Tenggat (Tanggal & Jam)", lbl_task_status: "Status",
+    col_countdown: "Countdown",
+    col_deadline: "Deadline",
+    col_status: "Status",
+    col_assignee: "Assignee",
+    col_title: "Task Title",
+    col_priority: "Priority",
+    col_logged: "Logged",
+    col_approval: "Batalkan",
+
+    prio_low: "Rendah",
+    prio_medium: "Sedang",
+    prio_high: "Tinggi",
+    prio_urgent: "Mendesak",
+
+    cancel_badge: "Batalkan",
+    cancel_rejected_badge: "Ditolak",
+    cd_overdue: "TERLEWAT",
+    cd_done: "Selesai",
+
+    panel_new_task: "Buat Tugas Baru",
+    panel_edit_task: "Detail & Edit Tugas",
+    btn_save_task: "Simpan Tugas",
+    btn_start_focus: "▶ Focus Timer",
+    btn_request_cancel: "Batalkan",
+    btn_revoke_cancel: "Tarik Batalkan",
+    btn_delete_direct: "Hapus Permanen",
+    btn_approve_delete: "Setujui Hapus",
+    btn_reject_delete: "Tolak Batalkan",
+
+    lbl_task_title: "Judul Tugas",
+    lbl_task_desc: "Deskripsi / Catatan",
+    lbl_task_assignee: "Ditugaskan Ke",
+    lbl_task_priority: "Prioritas",
+    lbl_task_category: "Kategori",
+    lbl_task_deadline: "Tenggat (Tanggal & Jam)",
+    lbl_task_status: "Status Progres",
     lbl_read_only_lock: "🔒 Terkunci — Milik Pengguna Lain (Hanya Lihat)",
     lbl_cancel_info: "⚠ Pengajuan 'Batalkan' menunggu persetujuan Admin.",
     lbl_cancel_reason: "Alasan pengajuan Batalkan (opsional):",
@@ -1005,71 +996,133 @@ const I18N = {
     confirm_direct_delete: "Hapus permanen tugas \"{title}\" dari cloud?",
     confirm_approve_delete: "Setujui penghapusan permanen tugas \"{title}\"?",
     confirm_reject_delete: "Tolak pengajuan Batalkan untuk tugas \"{title}\"?",
-    confirm_request_cancel: "Ajukan status 'Batalkan' untuk tugas \"{title}\"?",
-    dtp_now: "Sekarang", dtp_plus_1h: "+1 Jam", dtp_plus_3h: "+3 Jam", dtp_plus_1d: "+1 Hari", dtp_cancel: "Batal",
+    confirm_request_cancel: "Ajukan status 'Batalkan' untuk tugas \"{title}\"? Penghapusan memerlukan persetujuan Admin.",
 
-    focus_mode_stopwatch: "⏱ Stopwatch", focus_mode_pomodoro: "🍅 Pomodoro",
-    focus_select_task: "Target Tugas Aktif", focus_no_task: "-- Pilih tugas untuk mencatat waktu --",
-    focus_phase_focus: "FASE FOKUS", focus_phase_short: "ISTIRAHAT SINGKAT",
-    focus_phase_long: "ISTIRAHAT PANJANG", focus_phase_stopwatch: "STOPWATCH AKTIF",
-    focus_btn_start: "▶ Mulai", focus_btn_pause: "❚❚ Jeda", focus_btn_resume: "▶ Lanjut",
-    focus_btn_log_stop: "■ Catat & Stop", focus_btn_reset: "Reset", focus_btn_skip: "Lewati Fase",
-    focus_cycle_info: "Siklus {current} / {total}", focus_recent_logs: "Riwayat Catatan Waktu",
+    dtp_now: "Sekarang",
+    dtp_plus_1h: "+1 Jam",
+    dtp_plus_3h: "+3 Jam",
+    dtp_plus_1d: "+1 Hari",
+    dtp_cancel: "Batal",
+
+    focus_mode_pomodoro: "🍅 Pomodoro",
+    focus_mode_stopwatch: "⏱ Stopwatch",
+    focus_select_task: "Target Tugas Aktif",
+    focus_no_task: "-- Pilih tugas untuk mencatat waktu --",
+    focus_phase_focus: "FASE FOKUS",
+    focus_phase_short: "ISTIRAHAT SINGKAT",
+    focus_phase_long: "ISTIRAHAT PANJANG",
+    focus_phase_stopwatch: "STOPWATCH AKTIF",
+    focus_btn_start: "▶ Mulai",
+    focus_btn_pause: "❚❚ Jeda",
+    focus_btn_resume: "▶ Lanjut",
+    focus_btn_log_stop: "■ Catat & Stop",
+    focus_btn_reset: "Reset",
+    focus_btn_skip: "Lewati Fase",
+    focus_cycle_info: "Siklus {current} / {total}",
+    focus_recent_logs: "Riwayat Catatan Waktu Terbaru",
     focus_logged_msg: "Berhasil mencatat {duration} ke \"{title}\".",
-    focus_pomodoro_done: "{phase} selesai!", focus_select_task_warn: "Pilih tugas milik Anda terlebih dahulu.",
-    focus_no_elapsed: "Belum ada durasi fokus untuk dicatat.",
+    focus_pomodoro_done: "{phase} selesai!",
+    focus_select_task_warn: "Pilih salah satu tugas milik Anda terlebih dahulu.",
+    focus_no_elapsed: "Belum ada durasi fokus yang tercatat.",
 
-    news_title: "Papan Berita & Pengumuman", news_add_btn: "Terbitkan", news_update_btn: "Perbarui",
-    news_new_btn: "+ Berita", news_delete_btn: "Hapus", news_lbl_title: "Judul Berita",
-    news_lbl_content: "Isi Pengumuman", news_lbl_pinned: "Sematkan di Atas (Pin)",
-    news_pinned_tag: "📌 PIN", news_empty: "Belum ada berita tim.", news_confirm_del: "Hapus berita \"{title}\"?",
+    news_title: "Papan Berita & Pengumuman Tim",
+    news_add_btn: "Terbitkan Berita",
+    news_update_btn: "Perbarui Berita",
+    news_new_btn: "+ Berita",
+    news_delete_btn: "Hapus Berita",
+    news_lbl_title: "Judul Berita",
+    news_lbl_content: "Isi Pengumuman",
+    news_lbl_pinned: "Sematkan di Atas (Pin)",
+    news_pinned_tag: "📌 DISEMATKAN",
+    news_empty: "Belum ada berita atau pengumuman tim.",
+    news_confirm_del: "Hapus berita \"{title}\"?",
 
-    users_title: "Kelola Pengguna (Password Admin)", users_add_btn: "+ Akun",
-    users_active: "Aktif", users_disabled: "Nonaktif",
-    users_role_btn: "Peran", users_pw_btn: "Reset PW", users_toggle_btn: "Status", users_del_btn: "Hapus",
+    users_title: "Kelola Pengguna (Admin)",
+    users_add_btn: "+ Tambah Akun",
+    users_role_btn: "Ubah Peran",
+    users_pw_btn: "Reset PW",
+    users_toggle_btn: "Aktif/Nonaktif",
+    users_del_btn: "Hapus",
+    users_active: "Aktif",
+    users_disabled: "Nonaktif",
     users_verify_admin_pw: "Masukkan Password Admin Anda untuk otorisasi:",
-    users_new_pw_prompt: "Masukkan password baru (min 6 karakter) untuk @{username}:",
-    users_confirm_delete: "Hapus permanen akun @{username}?",
-    users_err_admin_pw: "Password Admin salah.", users_err_exists: "Username @{username} sudah terdaftar.",
-    users_err_self: "Tidak dapat mengubah/menghapus akun Anda sendiri.",
-    users_created_ok: "Akun @{username} berhasil dibuat.", users_updated_ok: "Akun @{username} diperbarui.",
-    users_deleted_ok: "Akun @{username} dihapus.",
+    users_new_pw_prompt: "Masukkan password baru (minimal 6 karakter) untuk @{username}:",
+    users_confirm_delete: "Hapus permanen akun \"@{username}\"?",
+    users_err_admin_pw: "Password Admin salah. Aksi dibatalkan.",
+    users_err_exists: "Username \"{username}\" sudah terdaftar.",
+    users_err_self: "Anda tidak dapat melakukan aksi ini pada akun Anda sendiri.",
+    users_created_ok: "Akun @{username} berhasil dibuat.",
+    users_updated_ok: "Akun @{username} berhasil diperbarui.",
+    users_deleted_ok: "Akun @{username} berhasil dihapus.",
 
-    settings_theme_sec: "Tema Tampilan & Warna Custom", settings_theme_pick: "Pilih Tema",
-    theme_dark_contrast: "Gelap Kontras (Cyber-Glass)", theme_light_contrast: "Terang Kontras",
-    theme_pink_pastel: "Pink Pastel", theme_matcha_matte: "Matcha Matte", theme_custom: "Custom Theme",
-    custom_bg: "Latar", custom_surface: "Kartu", custom_input: "Input",
-    custom_text: "Teks", custom_accent: "Aksen 1", custom_accent2: "Aksen 2",
-    settings_cols_sec: "Urutan Kolom Tasks (Semua Tab)", settings_cols_hint: "Gunakan ▲ / ▼ untuk mengubah urutan kolom.",
-    btn_col_reset: "↺ Default", settings_pin_sec: "Ganti PIN Lock Pribadi",
-    settings_pin_old: "PIN Lama atau Password Akun", settings_pin_new: "PIN Baru (6–16 angka)",
-    settings_pin_confirm: "Konfirmasi PIN Baru", btn_change_pin: "Perbarui PIN Pribadi",
-    pin_changed_ok: "PIN pribadi berhasil diperbarui.", pin_verify_fail: "PIN lama atau Password salah.",
-    settings_app_sec: "Bahasa, Sinkronisasi & Pomodoro", settings_lang: "Bahasa",
-    settings_sync_sec: "Interval Sync (detik)", settings_pomo_focus: "Fokus (menit)",
-    settings_pomo_short: "Istirahat Singkat", settings_pomo_long: "Istirahat Panjang",
-    settings_pomo_cycles: "Siklus Panjang", settings_save_btn: "Simpan Pengaturan",
-    settings_saved_ok: "Pengaturan disimpan.",
-    settings_sound: "Aktifkan bunyi & getar notifikasi",
+    settings_theme_sec: "Tema Tampilan & Kustomisasi Warna",
+    settings_theme_pick: "Pilih Tema",
+    theme_dark_contrast: "Gelap Kontras (Cyber-Glass)",
+    theme_light_contrast: "Terang Kontras",
+    theme_pink_pastel: "Pink Pastel",
+    theme_matcha_matte: "Matcha Matte",
+    theme_custom: "Custom Theme (Kustomisasi Sendiri)",
+    custom_bg: "Latar",
+    custom_surface: "Kartu",
+    custom_input: "Input",
+    custom_text: "Teks",
+    custom_accent: "Aksen 1",
+    custom_accent2: "Aksen 2",
+    settings_cols_sec: "Urutan Kolom Tugas (Kartu & Tabel)",
+    settings_cols_hint: "Gunakan ▲ / ▼ untuk mengubah urutan tampilan kolom.",
+    btn_col_reset: "↺ Default",
+    settings_pin_sec: "Keamanan PIN Lock Pribadi",
+    settings_pin_old: "PIN Lama atau Password Akun",
+    settings_pin_new: "PIN Baru (6–16 digit angka)",
+    settings_pin_confirm: "Konfirmasi PIN Baru",
+    btn_change_pin: "Perbarui PIN Pribadi",
+    pin_changed_ok: "PIN Lock pribadi berhasil diperbarui.",
+    pin_verify_fail: "PIN lama atau Password akun tidak sesuai.",
+    settings_app_sec: "Preferensi Aplikasi, Pomodoro & Audio",
+    settings_lang: "Bahasa",
+    settings_sync_sec: "Interval Sync (detik)",
+    settings_pomo_focus: "Fokus (menit)",
+    settings_pomo_short: "Istirahat Singkat",
+    settings_pomo_long: "Istirahat Panjang",
+    settings_pomo_cycles: "Siklus Istirahat Panjang",
+    settings_sound: "Aktifkan bunyi notifikasi & getar",
     settings_test_sound: "🔊 Aktifkan & Tes Suara",
-    sound_test_msg: "Suara notifikasi Mobile Web aktif!",
+    sound_test_msg: "Tes suara notifikasi TeamGG berhasil!",
+    settings_save_btn: "Simpan Preferensi",
+    settings_saved_ok: "Preferensi berhasil disimpan.",
+
+    sync_ready: "Sync {time}",
+    sync_syncing: "Menyinkronkan...",
+    sync_error: "Gagal",
     notif_deadline: "Pengingat Tenggat ({when}): \"{title}\"",
     notif_deadline_due: "⏰ TENGGAT HABIS SEKARANG: \"{title}\"",
     notif_new_news: "Berita Tim Baru: {title}",
     notif_cancel_req: "Pengajuan 'Batalkan' baru: {title}",
-    btn_cfg_github: "🔑 Config GitHub & Kunci",
-    btn_logout: "🚪 Logout", cfg_title: "Konfigurasi GitHub & Kunci (Lokal)",
-    cfg_owner: "GitHub Owner", cfg_repo: "Nama Repo", cfg_branch: "Branch", cfg_token: "PAT Token",
-    cfg_clear: "Hapus Data Lokal", cfg_save: "Simpan & Sync", cfg_clear_confirm: "Hapus token & kunci dari perangkat ini?",
-    sync_ready: "{time}", sync_syncing: "Sync...", sync_error: "Error",
-    search_placeholder: "Cari tugas, kategori, atau assignee...", filter_all: "Semua Tim", filter_mine: "Tugas Saya",
-    view_cards: "▦ Kartu", view_table: "▤ Tabel"
+    notif_new_task: "Tugas baru ditambahkan oleh @{creator}: \"{title}\"",
+    notif_new_task_assigned: "Tugas baru untuk Anda dari @{creator}: \"{title}\"",
+    notif_new_task_batch: "{count} tugas baru ditambahkan ke daftar tim."
   },
   en: {
     app_subtitle: "Encrypted Task & Time Management",
-    nav_dashboard: "Home", nav_tasks: "Tasks", nav_focus: "Focus",
-    nav_news: "News", nav_users: "Users", nav_settings: "Settings",
-    role_admin: "ADMIN", role_user: "USER", all_team: "All Team",
+    nav_dashboard: "Home",
+    nav_tasks: "Tasks",
+    nav_focus: "Focus",
+    nav_news: "News",
+    nav_users: "Users",
+    nav_settings: "Settings",
+
+    role_admin: "ADMIN",
+    role_user: "USER",
+    all_team: "All Team",
+
+    cfg_title: "GitHub & Keys Configuration (Browser Local)",
+    cfg_owner: "GitHub Owner / Username",
+    cfg_repo: "Repository Name",
+    cfg_branch: "Branch",
+    cfg_token: "Fine-Grained PAT Token",
+    cfg_clear: "Clear Config",
+    cfg_save: "Save & Sync",
+    cfg_clear_confirm: "Clear GitHub config, keys, and local cache from this browser?",
 
     login_title: "Device Sign In",
     login_subtitle: "Enter your account Username & Password to bind this device.",
@@ -1079,50 +1132,96 @@ const I18N = {
     pin_lock_subtitle: "Enter your personal PIN (6–16 numeric digits) to unlock workspace.",
     pin_setup_title: "Set Mandatory Lock PIN",
     pin_setup_subtitle: "Every user must configure a personal 6–16 digit numeric PIN for screen lock.",
-    lbl_username: "Username", lbl_display_name: "Display Name",
-    lbl_password: "Password", lbl_confirm_password: "Confirm Password",
-    lbl_pin: "Lock PIN (6–16 numeric digits)", lbl_confirm_pin: "Confirm PIN",
-    lbl_role: "Role", pin_placeholder: "6–16 numeric digits...",
-    btn_login: "Sign In to Device", btn_unlock: "🔓 Unlock",
-    btn_save_pin: "Save PIN & Enter", btn_forgot_pin: "Forgot PIN? (Reset via Password)",
-    btn_switch_account: "🚪 Logout / Switch Username", btn_create_super_admin: "Create Super Admin & Start",
-    btn_retry_sync: "↻ Sync",
+    lbl_username: "Username",
+    lbl_display_name: "Display Name",
+    lbl_password: "Password",
+    lbl_confirm_password: "Confirm Password",
+    lbl_pin: "Lock PIN (6–16 numeric digits)",
+    lbl_confirm_pin: "Confirm PIN",
+    lbl_role: "Role",
+    pin_placeholder: "Enter 6–16 numeric digits...",
+    btn_login: "Sign In to Device",
+    btn_unlock: "🔓 Unlock",
+    btn_save_pin: "Save PIN & Enter",
+    btn_forgot_pin: "Forgot PIN? (Reset via Password)",
+    btn_switch_account: "🚪 Logout / Switch Username",
+    btn_create_super_admin: "Create Super Admin & Start",
+    btn_retry_sync: "↻ Check Cloud",
+    btn_see_all: "See All",
+    btn_cfg_github: "🔑 GitHub Config",
+    btn_logout: "🚪 Logout",
+    btn_install_pwa: "📲 Install App to Home Screen",
+    pwa_installed_ok: "TeamGG has been installed to your home screen.",
 
+    err_need_config: "Please complete GitHub & Keys Config first.",
     err_empty_fields: "All required fields must be filled.",
     err_deadline_empty: "Please select a Deadline Date & Time first.",
     err_pw_mismatch: "Password confirmation does not match.",
     err_pw_short: "Password must be at least 6 characters.",
     err_pin_mismatch: "PIN confirmation does not match.",
     err_pin_invalid: "PIN must contain digits only (6 to 16 digits).",
-    err_username_invalid: "Username must be 3-32 chars (letters, digits, _, -).",
+    err_username_invalid: "Username must be 3-32 chars: letters, numbers, underscore (_), or hyphen (-).",
     err_invalid_login: "Invalid username or password, or account is disabled.",
     err_invalid_pin: "Invalid PIN. Please try again.",
     err_no_priv_key_setup: "First-run Admin setup requires TeamGG_private.pem in Config.",
-    err_no_priv_key_admin: "Admin actions require TeamGG_private.pem on this device.",
-    err_need_config: "Open 🔑 Config to enter your GitHub Token & Keys first.",
+    err_no_priv_key_admin: "Admin actions require TeamGG_private.pem in this device's Config.",
     forgot_pin_prompt: "Enter Password for @{username} to reset Lock PIN:",
     forgot_pin_wrong_pw: "Invalid account password.",
 
-    dash_active_tasks: "Active Tasks", dash_overdue: "Overdue",
-    dash_pending_cancel: "Cancel Req", dash_logged_total: "Total Logged Time",
-    dash_recent_news: "Latest Team News & Alerts", dash_my_urgent: "Priority & Upcoming Deadlines",
-    dash_empty_tasks: "No active tasks right now.", btn_see_all: "View All →",
+    dash_active_tasks: "Active Tasks",
+    dash_overdue: "Overdue",
+    dash_pending_cancel: "Cancel Requests",
+    dash_logged_total: "Total Logged Time",
+    dash_recent_news: "Latest Team News & Alerts",
+    dash_my_urgent: "Priority & Upcoming Deadlines",
+    dash_empty_tasks: "No active tasks right now.",
 
-    tab_active: "Active", tab_approval: "Cancel", tab_completed: "Done",
-    col_priority: "Priority", col_deadline: "Deadline", col_title: "Task Title",
-    col_assignee: "Assignee", col_status: "Status", col_logged: "Logged Time",
-    col_countdown: "Countdown", col_approval: "Cancel",
-    prio_low: "Low", prio_medium: "Medium", prio_high: "High", prio_urgent: "Urgent",
-    cancel_badge: "Cancel", cancel_rejected_badge: "Rejected",
-    cd_overdue: "OVERDUE", cd_done: "Done",
+    tab_active: "Active",
+    tab_approval: "Cancel",
+    tab_completed: "Done",
+    view_cards: "⊞ Cards",
+    view_table: "☰ Table",
+    search_placeholder: "Search task title, category, or assignee...",
+    filter_all: "All Team",
+    filter_mine: "My Tasks",
+    btn_new_task: "+ Task",
 
-    panel_new_task: "Create New Task", panel_edit_task: "Task Details & Editor",
-    btn_new_task: "+ Task", btn_save_task: "Save Task", btn_start_focus: "▶ Focus Timer",
-    btn_request_cancel: "Cancel", btn_revoke_cancel: "Withdraw Cancel",
-    btn_delete_direct: "Delete Permanently", btn_approve_delete: "Approve Delete", btn_reject_delete: "Reject",
-    lbl_task_title: "Task Title", lbl_task_desc: "Description / Notes",
-    lbl_task_assignee: "Assigned To", lbl_task_priority: "Priority",
-    lbl_task_category: "Category", lbl_task_deadline: "Deadline (Date & Time)", lbl_task_status: "Status",
+    col_countdown: "Countdown",
+    col_deadline: "Deadline",
+    col_status: "Status",
+    col_assignee: "Assignee",
+    col_title: "Task Title",
+    col_priority: "Priority",
+    col_logged: "Logged",
+    col_approval: "Cancel",
+
+    prio_low: "Low",
+    prio_medium: "Medium",
+    prio_high: "High",
+    prio_urgent: "Urgent",
+
+    cancel_badge: "Cancel",
+    cancel_rejected_badge: "Rejected",
+    cd_overdue: "OVERDUE",
+    cd_done: "Done",
+
+    panel_new_task: "Create New Task",
+    panel_edit_task: "Task Details & Editor",
+    btn_save_task: "Save Task",
+    btn_start_focus: "▶ Focus Timer",
+    btn_request_cancel: "Cancel",
+    btn_revoke_cancel: "Withdraw Cancel",
+    btn_delete_direct: "Delete Permanently",
+    btn_approve_delete: "Approve Delete",
+    btn_reject_delete: "Reject Cancel",
+
+    lbl_task_title: "Task Title",
+    lbl_task_desc: "Description / Notes",
+    lbl_task_assignee: "Assigned To",
+    lbl_task_priority: "Priority",
+    lbl_task_category: "Category",
+    lbl_task_deadline: "Deadline (Date & Time)",
+    lbl_task_status: "Progress Status",
     lbl_read_only_lock: "🔒 Locked — Another User's Task (Read Only)",
     lbl_cancel_info: "⚠ 'Cancel' request is awaiting Admin approval.",
     lbl_cancel_reason: "Reason for Cancel request (optional):",
@@ -1130,65 +1229,111 @@ const I18N = {
     confirm_direct_delete: "Permanently delete task \"{title}\" from cloud?",
     confirm_approve_delete: "Approve permanent deletion for task \"{title}\"?",
     confirm_reject_delete: "Reject Cancel request for task \"{title}\"?",
-    confirm_request_cancel: "Submit 'Cancel' status for task \"{title}\"?",
-    dtp_now: "Now", dtp_plus_1h: "+1 Hr", dtp_plus_3h: "+3 Hrs", dtp_plus_1d: "+1 Day", dtp_cancel: "Cancel",
+    confirm_request_cancel: "Submit 'Cancel' status for task \"{title}\"? Admin approval is required for deletion.",
 
-    focus_mode_stopwatch: "⏱ Stopwatch", focus_mode_pomodoro: "🍅 Pomodoro",
-    focus_select_task: "Target Active Task", focus_no_task: "-- Select a task to log time --",
-    focus_phase_focus: "FOCUS PHASE", focus_phase_short: "SHORT BREAK",
-    focus_phase_long: "LONG BREAK", focus_phase_stopwatch: "STOPWATCH ACTIVE",
-    focus_btn_start: "▶ Start", focus_btn_pause: "❚❚ Pause", focus_btn_resume: "▶ Resume",
-    focus_btn_log_stop: "■ Log & Stop", focus_btn_reset: "Reset", focus_btn_skip: "Skip Phase",
-    focus_cycle_info: "Cycle {current} / {total}", focus_recent_logs: "Recent Time Logs",
+    dtp_now: "Now",
+    dtp_plus_1h: "+1 Hr",
+    dtp_plus_3h: "+3 Hrs",
+    dtp_plus_1d: "+1 Day",
+    dtp_cancel: "Cancel",
+
+    focus_mode_pomodoro: "🍅 Pomodoro",
+    focus_mode_stopwatch: "⏱ Stopwatch",
+    focus_select_task: "Target Active Task",
+    focus_no_task: "-- Select a task to log time --",
+    focus_phase_focus: "FOCUS PHASE",
+    focus_phase_short: "SHORT BREAK",
+    focus_phase_long: "LONG BREAK",
+    focus_phase_stopwatch: "STOPWATCH ACTIVE",
+    focus_btn_start: "▶ Start",
+    focus_btn_pause: "❚❚ Pause",
+    focus_btn_resume: "▶ Resume",
+    focus_btn_log_stop: "■ Log & Stop",
+    focus_btn_reset: "Reset",
+    focus_btn_skip: "Skip Phase",
+    focus_cycle_info: "Cycle {current} / {total}",
+    focus_recent_logs: "Recent Time Logs",
     focus_logged_msg: "Logged {duration} to \"{title}\".",
-    focus_pomodoro_done: "{phase} completed!", focus_select_task_warn: "Please select one of your own tasks first.",
+    focus_pomodoro_done: "{phase} completed!",
+    focus_select_task_warn: "Please select one of your own tasks first.",
     focus_no_elapsed: "No focus duration recorded yet.",
 
-    news_title: "Team News & Announcements", news_add_btn: "Publish", news_update_btn: "Update",
-    news_new_btn: "+ Post", news_delete_btn: "Delete", news_lbl_title: "Headline",
-    news_lbl_content: "Announcement Content", news_lbl_pinned: "Pin to Top",
-    news_pinned_tag: "📌 PIN", news_empty: "No team news yet.", news_confirm_del: "Delete announcement \"{title}\"?",
+    news_title: "Team News & Announcements",
+    news_add_btn: "Publish News",
+    news_update_btn: "Update News",
+    news_new_btn: "+ News",
+    news_delete_btn: "Delete News",
+    news_lbl_title: "Headline",
+    news_lbl_content: "Announcement Content",
+    news_lbl_pinned: "Pin to Top",
+    news_pinned_tag: "📌 PINNED",
+    news_empty: "No team news or announcements yet.",
+    news_confirm_del: "Delete announcement \"{title}\"?",
 
-    users_title: "User Manager (Admin Password)", users_add_btn: "+ Account",
-    users_active: "Active", users_disabled: "Disabled",
-    users_role_btn: "Role", users_pw_btn: "Reset PW", users_toggle_btn: "Status", users_del_btn: "Delete",
+    users_title: "User Manager (Admin)",
+    users_add_btn: "+ Add Account",
+    users_role_btn: "Switch Role",
+    users_pw_btn: "Reset PW",
+    users_toggle_btn: "Enable/Disable",
+    users_del_btn: "Delete",
+    users_active: "Active",
+    users_disabled: "Disabled",
     users_verify_admin_pw: "Enter your Admin Password to authorize:",
     users_new_pw_prompt: "Enter new password (min 6 chars) for @{username}:",
-    users_confirm_delete: "Permanently delete account @{username}?",
-    users_err_admin_pw: "Invalid Admin password.", users_err_exists: "Username @{username} already exists.",
-    users_err_self: "You cannot modify/delete your own account.",
-    users_created_ok: "Account @{username} created.", users_updated_ok: "Account @{username} updated.",
+    users_confirm_delete: "Permanently delete account \"@{username}\"?",
+    users_err_admin_pw: "Invalid Admin password. Action cancelled.",
+    users_err_exists: "Username \"{username}\" already exists.",
+    users_err_self: "You cannot perform this action on your own account.",
+    users_created_ok: "Account @{username} created successfully.",
+    users_updated_ok: "Account @{username} updated successfully.",
     users_deleted_ok: "Account @{username} deleted.",
 
-    settings_theme_sec: "Appearance Theme & Custom Colors", settings_theme_pick: "Select Theme",
-    theme_dark_contrast: "High-Contrast Dark (Cyber-Glass)", theme_light_contrast: "High-Contrast Light",
-    theme_pink_pastel: "Pink Pastel", theme_matcha_matte: "Matcha Matte", theme_custom: "Custom Theme",
-    custom_bg: "Bg", custom_surface: "Card", custom_input: "Input",
-    custom_text: "Text", custom_accent: "Accent 1", custom_accent2: "Accent 2",
-    settings_cols_sec: "Task Column Order (All Tabs)", settings_cols_hint: "Use ▲ / ▼ to reorder columns.",
-    btn_col_reset: "↺ Default", settings_pin_sec: "Change Personal Lock PIN",
-    settings_pin_old: "Current PIN or Account Password", settings_pin_new: "New PIN (6–16 digits)",
-    settings_pin_confirm: "Confirm New PIN", btn_change_pin: "Update Personal PIN",
-    pin_changed_ok: "Personal PIN updated.", pin_verify_fail: "Current PIN or Password is incorrect.",
-    settings_app_sec: "Language, Sync & Pomodoro", settings_lang: "Language",
-    settings_sync_sec: "Sync Interval (sec)", settings_pomo_focus: "Focus (min)",
-    settings_pomo_short: "Short Break", settings_pomo_long: "Long Break",
-    settings_pomo_cycles: "Long Break Cycles", settings_save_btn: "Save Settings",
-    settings_saved_ok: "Settings saved.",
-    settings_sound: "Enable sound & vibrate alerts",
+    settings_theme_sec: "Appearance Theme & Custom Colors",
+    settings_theme_pick: "Select Theme",
+    theme_dark_contrast: "High-Contrast Dark (Cyber-Glass)",
+    theme_light_contrast: "High-Contrast Light",
+    theme_pink_pastel: "Pink Pastel",
+    theme_matcha_matte: "Matcha Matte",
+    theme_custom: "Custom Theme (User Defined)",
+    custom_bg: "Bg",
+    custom_surface: "Card",
+    custom_input: "Input",
+    custom_text: "Text",
+    custom_accent: "Accent 1",
+    custom_accent2: "Accent 2",
+    settings_cols_sec: "Task Column Order (Cards & Table)",
+    settings_cols_hint: "Use ▲ / ▼ to reorder columns.",
+    btn_col_reset: "↺ Default",
+    settings_pin_sec: "Personal Lock PIN Security",
+    settings_pin_old: "Current PIN or Account Password",
+    settings_pin_new: "New PIN (6–16 numeric digits)",
+    settings_pin_confirm: "Confirm New PIN",
+    btn_change_pin: "Update Personal PIN",
+    pin_changed_ok: "Personal Lock PIN updated successfully.",
+    pin_verify_fail: "Current PIN or account password is incorrect.",
+    settings_app_sec: "App, Pomodoro & Audio Preferences",
+    settings_lang: "Language",
+    settings_sync_sec: "Sync Interval (sec)",
+    settings_pomo_focus: "Focus (min)",
+    settings_pomo_short: "Short Break",
+    settings_pomo_long: "Long Break",
+    settings_pomo_cycles: "Cycles to Long Break",
+    settings_sound: "Enable notification sounds & vibration",
     settings_test_sound: "🔊 Enable & Test Sound",
-    sound_test_msg: "Mobile Web notification sound is active!",
+    sound_test_msg: "TeamGG notification sound test succeeded!",
+    settings_save_btn: "Save Preferences",
+    settings_saved_ok: "Preferences saved.",
+
+    sync_ready: "Sync {time}",
+    sync_syncing: "Syncing...",
+    sync_error: "Error",
     notif_deadline: "Deadline Alert ({when}): \"{title}\"",
     notif_deadline_due: "⏰ DEADLINE DUE NOW: \"{title}\"",
     notif_new_news: "New Team News: {title}",
     notif_cancel_req: "New 'Cancel' request: {title}",
-    btn_cfg_github: "🔑 GitHub & Key Config",
-    btn_logout: "🚪 Logout", cfg_title: "GitHub & Crypto Setup (Local)",
-    cfg_owner: "GitHub Owner", cfg_repo: "Repository", cfg_branch: "Branch", cfg_token: "PAT Token",
-    cfg_clear: "Clear Local Data", cfg_save: "Save & Sync", cfg_clear_confirm: "Clear saved token and keys from this device?",
-    sync_ready: "{time}", sync_syncing: "Sync...", sync_error: "Error",
-    search_placeholder: "Search task title, category, or assignee...", filter_all: "All Team", filter_mine: "My Tasks",
-    view_cards: "▦ Cards", view_table: "▤ Table"
+    notif_new_task: "New task added by @{creator}: \"{title}\"",
+    notif_new_task_assigned: "New task assigned to you by @{creator}: \"{title}\"",
+    notif_new_task_batch: "{count} new tasks added to the team board."
   }
 };
 
@@ -1199,10 +1344,14 @@ const THEME_PRESETS = {
   matcha_matte: { bg: "#EFF3EA", surface: "#E3EAD9", input: "#F7FAF4", text: "#1F3021", accent: "#4D7C52", accent2: "#6B8E4E" }
 };
 
+function validHex(val, fallback) {
+  return /^#[0-9A-Fa-f]{6}$/.test(String(val || "").trim()) ? String(val).trim().toUpperCase() : fallback;
+}
 function hexToRgb(hex) {
-  const clean = String(hex || "#000000").replace("#", "").trim();
+  const clean = String(hex || "#EFF3EA").replace("#", "").trim();
   const full = clean.length === 3 ? clean.split("").map(c => c + c).join("") : clean.padEnd(6, "0").slice(0, 6);
   const num = parseInt(full, 16);
+  if (Number.isNaN(num)) return { r: 239, g: 243, b: 234 };
   return { r: (num >> 16) & 255, g: (num >> 8) & 255, b: num & 255 };
 }
 function isDarkHex(hex) {
@@ -1218,12 +1367,14 @@ function hexMix(hexA, hexB, weightB = 0.5) {
   return "#" + [r, g, bl].map(v => v.toString(16).padStart(2, "0")).join("").toUpperCase();
 }
 function buildThemePalette(base) {
-  const bg = base.bg || "#0B0F19";
-  const surface = base.surface || "#131B2E";
-  const input = base.input || "#0D1424";
-  const text = base.text || "#F1F5F9";
-  const accent = base.accent || "#00E5FF";
-  const accent2 = base.accent2 || "#8B5CF6";
+  const def = THEME_PRESETS.matcha_matte;
+  const src = base && typeof base === "object" ? base : def;
+  const bg = validHex(src.bg, def.bg);
+  const surface = validHex(src.surface, def.surface);
+  const input = validHex(src.input, def.input);
+  const text = validHex(src.text, def.text);
+  const accent = validHex(src.accent, def.accent);
+  const accent2 = validHex(src.accent2, def.accent2);
   const dark = isDarkHex(bg);
   return {
     isDark: dark, bg, surface, input, text, accent, accent2,
@@ -1253,9 +1404,10 @@ function buildThemePalette(base) {
 
 let cfg = { owner: "", repo: "teamgg", branch: "main", token: "", aes: "", pub: "", priv: "" };
 let prefs = {
+  prefVer: PREF_SCHEMA_VER,
   lang: "id",
-  theme: "dark_contrast",
-  customTheme: { ...THEME_PRESETS.dark_contrast },
+  theme: DEFAULT_THEME_KEY,
+  customTheme: { ...THEME_PRESETS.matcha_matte },
   taskColumns: [...DEFAULT_TASK_COLUMNS],
   savedUsername: "",
   syncIntervalSec: 10,
@@ -1266,7 +1418,7 @@ let prefs = {
   taskViewMode: "cards",
   soundAlerts: true
 };
-let activePalette = buildThemePalette(THEME_PRESETS.dark_contrast);
+let activePalette = buildThemePalette(THEME_PRESETS.matcha_matte);
 let cryptoKeys = { aes: null, pub: null, priv: null, hasPrivateKey: false, ready: false };
 
 let rawStore = {
@@ -1297,6 +1449,7 @@ let webAudioCtx = null;
 const notifiedDeadlines = new Set();
 const knownNewsIds = new Set();
 const knownCancelIds = new Set();
+const knownTaskIds = new Set();
 
 const focusState = {
   mode: "pomodoro",
@@ -1395,29 +1548,66 @@ function unlockWebAudio() {
 }
 
 function playWebSound(kind = "info") {
-  if (prefs.soundAlerts === false) return;
-  try {
-    if (navigator.vibrate) {
-      if (kind === "alarm") navigator.vibrate([220, 80, 220, 80, 280]);
-      else if (kind === "warn") navigator.vibrate([140, 60, 140]);
-      else navigator.vibrate(90);
+  if (!kind || prefs.soundAlerts === false) return;
+  const profiles = {
+    info: {
+      notes: [[880, 0.12, 0.03], [1174.66, 0.18, 0]],
+      wave: "sine", vol: 0.28, vib: 90
+    },
+    warn: {
+      notes: [[659.25, 0.12, 0.03], [880, 0.12, 0.03], [1174.66, 0.22, 0]],
+      wave: "sine", vol: 0.28, vib: [140, 60, 140]
+    },
+    alarm: {
+      notes: [[987.77, 0.14, 0.04], [1318.51, 0.14, 0.06], [987.77, 0.14, 0.04], [1318.51, 0.24, 0]],
+      wave: "triangle", vol: 0.28, vib: [220, 80, 220, 80, 280]
+    },
+    task_new: {
+      notes: [[783.99, 0.09, 0.03], [987.77, 0.09, 0.03], [1174.66, 0.18, 0]],
+      wave: "sine", vol: 0.28, vib: [80, 50, 130]
+    },
+    focus_start: {
+      notes: [[600, 0.035, 0.01], [900, 0.045, 0]],
+      wave: "triangle", vol: 0.20, vib: 25
+    },
+    focus_pause: {
+      notes: [[750, 0.04, 0.01], [500, 0.05, 0]],
+      wave: "triangle", vol: 0.20, vib: 25
+    },
+    focus_reset: {
+      notes: [[440, 0.05, 0]],
+      wave: "triangle", vol: 0.18, vib: 20
+    },
+    sw_done: {
+      notes: [[523.25, 0.09, 0.025], [659.25, 0.09, 0.025], [783.99, 0.20, 0]],
+      wave: "sine", vol: 0.28, vib: [70, 40, 110]
+    },
+    pomo_focus_done: {
+      notes: [[659.25, 0.11, 0.03], [830.61, 0.11, 0.03], [987.77, 0.11, 0.03], [1318.51, 0.28, 0]],
+      wave: "sine", vol: 0.30, vib: [120, 60, 180]
+    },
+    pomo_break_done: {
+      notes: [
+        [523.25, 0.08, 0.025], [783.99, 0.08, 0.025], [1046.50, 0.13, 0.07],
+        [523.25, 0.08, 0.025], [783.99, 0.08, 0.025], [1046.50, 0.22, 0]
+      ],
+      wave: "triangle", vol: 0.26, vib: [140, 50, 140, 50, 200]
     }
+  };
+  const prof = profiles[kind] || profiles.info;
+  try {
+    if (navigator.vibrate && prof.vib) navigator.vibrate(prof.vib);
     const ctx = unlockWebAudio();
     if (!ctx) return;
-    const patterns = {
-      info: [[880, 0.12, 0.03], [1174.66, 0.18, 0]],
-      warn: [[659.25, 0.12, 0.03], [880, 0.12, 0.03], [1174.66, 0.22, 0]],
-      alarm: [[987.77, 0.14, 0.04], [1318.51, 0.14, 0.06], [987.77, 0.14, 0.04], [1318.51, 0.24, 0]]
-    };
-    const notes = patterns[kind] || patterns.info;
-    let t = ctx.currentTime + 0.02;
-    for (const [freq, dur, gap] of notes) {
+    let t = ctx.currentTime + 0.015;
+    for (const [freq, dur, gap] of prof.notes) {
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
-      osc.type = kind === "alarm" ? "triangle" : "sine";
+      const attack = Math.min(0.012, dur / 3);
+      osc.type = prof.wave;
       osc.frequency.setValueAtTime(freq, t);
       gain.gain.setValueAtTime(0.0001, t);
-      gain.gain.exponentialRampToValueAtTime(0.28, t + 0.015);
+      gain.gain.exponentialRampToValueAtTime(prof.vol, t + attack);
       gain.gain.exponentialRampToValueAtTime(0.0001, t + dur);
       osc.connect(gain);
       gain.connect(ctx.destination);
@@ -1429,8 +1619,8 @@ function playWebSound(kind = "info") {
 }
 
 function notifyWebUser(msg, soundKind = "info") {
-  showToast(msg);
-  playWebSound(soundKind);
+  if (msg) showToast(msg);
+  if (soundKind) playWebSound(soundKind);
 }
 
 function onSoundToggleChange() {
@@ -1452,11 +1642,18 @@ function testWebSound() {
 function seedKnownNotifications() {
   knownNewsIds.clear();
   knownCancelIds.clear();
+  knownTaskIds.clear();
   for (const n of (mergedState.news || [])) if (n.id) knownNewsIds.add(n.id);
-  for (const t of (mergedState.tasks || [])) if (t.cancel_status === "requested") knownCancelIds.add(t.id);
+  for (const t of (mergedState.tasks || [])) {
+    if (t.id) knownTaskIds.add(t.id);
+    if (t.cancel_status === "requested") knownCancelIds.add(t.id);
+  }
 }
 
 function checkIncomingWebNotifications() {
+  if (!currentUser) return;
+  const me = currentUser.username;
+
   for (const n of (mergedState.news || [])) {
     if (n.id && !knownNewsIds.has(n.id)) {
       knownNewsIds.add(n.id);
@@ -1471,15 +1668,47 @@ function checkIncomingWebNotifications() {
       }
     }
   }
+
+  const newTasks = [];
+  for (const t of (mergedState.tasks || [])) {
+    if (!t.id || knownTaskIds.has(t.id)) continue;
+    knownTaskIds.add(t.id);
+    const creator = String(t.created_by || "").trim().toLowerCase();
+    if (creator === me) continue;
+    newTasks.push(t);
+  }
+
+  if (newTasks.length > 3) {
+    notifyWebUser(tr("notif_new_task_batch", { count: newTasks.length }), "task_new");
+  } else if (newTasks.length > 0) {
+    const msgs = newTasks.map(t => {
+      const creator = t.created_by || "team";
+      const title = t.title || "";
+      return (t.assignee === me || t.assignee === "All Team")
+        ? tr("notif_new_task_assigned", { creator, title })
+        : tr("notif_new_task", { creator, title });
+    });
+    notifyWebUser(msgs.join("  •  "), "task_new");
+  }
 }
 
 function applyActiveTheme() {
   const base = prefs.theme === "custom"
-    ? { ...THEME_PRESETS.dark_contrast, ...(prefs.customTheme || {}) }
-    : (THEME_PRESETS[prefs.theme] || THEME_PRESETS.dark_contrast);
+    ? { ...THEME_PRESETS.matcha_matte, ...(prefs.customTheme || {}) }
+    : (THEME_PRESETS[prefs.theme] || THEME_PRESETS.matcha_matte);
   const p = buildThemePalette(base);
   activePalette = p;
+  const scheme = p.isDark ? "dark only" : "light only";
   const root = document.documentElement.style;
+
+  root.colorScheme = scheme;
+  root.backgroundColor = p.bg;
+  root.color = p.text;
+  if (document.body) {
+    document.body.style.backgroundColor = p.bg;
+    document.body.style.color = p.text;
+  }
+
   root.setProperty("--bg", p.bg);
   root.setProperty("--surface", p.surface);
   root.setProperty("--sidebar", p.sidebar);
@@ -1507,7 +1736,14 @@ function applyActiveTheme() {
   root.setProperty("--err-fg", p.errFg);
   root.setProperty("--pill-ok-bg", p.pillOkBg);
   root.setProperty("--pill-err-bg", p.pillErrBg);
-  document.getElementById("metaThemeColor").setAttribute("content", p.bg);
+
+  const metaTC = document.getElementById("metaThemeColor");
+  if (metaTC) metaTC.setAttribute("content", p.bg);
+  const metaCS = document.getElementById("metaColorScheme");
+  if (metaCS) metaCS.setAttribute("content", scheme);
+  const metaApple = document.getElementById("metaAppleStatusBar");
+  if (metaApple) metaApple.setAttribute("content", p.isDark ? "black-translucent" : "default");
+
   const g1 = document.getElementById("ringGrad1");
   const g2 = document.getElementById("ringGrad2");
   if (g1) g1.setAttribute("stop-color", p.accent);
@@ -2104,6 +2340,7 @@ function clearLocalConfig() {
   savePrefsToStorage();
   currentUser = null;
   notifiedDeadlines.clear();
+  knownTaskIds.clear();
   repoVerified = false;
   dirEtags = { admin: null, users: null };
   fileShas = {};
@@ -2297,6 +2534,7 @@ function lockToPin() {
 function logoutAccount() {
   currentUser = null;
   notifiedDeadlines.clear();
+  knownTaskIds.clear();
   prefs.savedUsername = "";
   savePrefsToStorage();
   $("appView").classList.add("hidden");
@@ -2486,6 +2724,7 @@ function retranslateAll() {
   $("lblSetSound").textContent = tr("settings_sound");
   $("btnTestSound").textContent = tr("settings_test_sound");
   $("btnSaveSettings").textContent = tr("settings_save_btn");
+  $("btnInstallPwa").textContent = tr("btn_install_pwa");
   $("btnOpenCfgFromSet").textContent = tr("btn_cfg_github");
   $("btnLogoutFromSet").textContent = tr("btn_logout");
 
@@ -2666,10 +2905,10 @@ function renderTaskList() {
   }
 
   if (prefs.taskViewMode === "table") {
-    const ths = cols.map(c => `<th>${escapeHtml(tr(COLUMN_I18N_KEY[c]))}</th>`).join("");
+    const ths = cols.map(c => `<th class="col-${c}">${escapeHtml(tr(COLUMN_I18N_KEY[c]))}</th>`).join("");
     const trs = list.map(t => {
       const mine = t.assignee === me;
-      const tds = cols.map(c => `<td>${renderCellHtml(c, t, mine)}</td>`).join("");
+      const tds = cols.map(c => `<td class="col-${c}">${renderCellHtml(c, t, mine)}</td>`).join("");
       return `<tr onclick="openTaskModal('${escapeHtml(t.id)}')">${tds}</tr>`;
     }).join("");
     container.innerHTML = `<div class="table-scroll"><table class="gg-table"><thead><tr>${ths}</tr></thead><tbody>${trs}</tbody></table></div>`;
@@ -2796,8 +3035,10 @@ async function saveTaskFromModal() {
   try {
     if (isAdmin()) {
       if (!editingTaskId) {
+        const tid = genId("t");
+        knownTaskIds.add(tid);
         const newTask = {
-          id: genId("t"), title, description: desc, assignee, created_by: me,
+          id: tid, title, description: desc, assignee, created_by: me,
           priority, category, deadline, status, logged_seconds: 0, created_at: nowIso, updated_at: nowIso
         };
         await mutateAdminFile("tasks_master.enc", m => { (m.tasks = m.tasks || []).push(newTask); return m; }, me, `Assign task: ${title}`);
@@ -2814,6 +3055,7 @@ async function saveTaskFromModal() {
     } else {
       if (!editingTaskId) {
         const tid = genId("t");
+        knownTaskIds.add(tid);
         const newTask = {
           id: tid, title, description: desc, assignee: me, created_by: me,
           priority, category, deadline, status, logged_seconds: 0, created_at: nowIso, updated_at: nowIso
@@ -2947,9 +3189,9 @@ function onFocusTaskChanged() {
 function setFocusMode(mode) {
   if (focusState.mode === mode) return;
   focusState.mode = mode;
-  focusReset();
+  focusReset(false);
 }
-function focusReset() {
+function focusReset(playSfx = false) {
   focusState.running = false;
   focusState.elapsedSec = 0;
   focusState.sessionLoggedSec = 0;
@@ -2960,6 +3202,10 @@ function focusReset() {
     focusState.phaseTotalSec = Math.max(1, Number(prefs.pomoFocus) || 25) * 60;
     focusState.remainingSec = focusState.phaseTotalSec;
   }
+  if (playSfx) {
+    unlockWebAudio();
+    playWebSound("focus_reset");
+  }
   updateFocusVisuals();
 }
 function focusToggleStartPause() {
@@ -2968,28 +3214,36 @@ function focusToggleStartPause() {
     if (!focusState.taskId) focusState.taskId = $("focusTaskSel").value;
     if (!focusState.startedIso) focusState.startedIso = utcNowIso();
     focusState.running = true;
+    playWebSound("focus_start");
   } else {
     focusState.running = false;
+    playWebSound("focus_pause");
   }
   updateFocusVisuals();
 }
 function focusSkipPhase() {
-  if (focusState.mode === "pomodoro") advancePomodoroPhase(false);
+  if (focusState.mode === "pomodoro") {
+    unlockWebAudio();
+    advancePomodoroPhase(false, true);
+  }
 }
 function currentPhaseLabel() {
   if (focusState.mode === "stopwatch") return tr("focus_phase_stopwatch");
   if (focusState.phase === "focus") return tr("focus_phase_focus");
   return tr(focusState.phase === "short_break" ? "focus_phase_short" : "focus_phase_long");
 }
-async function advancePomodoroPhase(autoLog = true) {
+async function advancePomodoroPhase(autoLog = true, manualSkip = false) {
   const totalCycles = Math.max(1, Number(prefs.pomoCycles) || 4);
+  const finishedPhase = focusState.phase;
   const finishedLbl = currentPhaseLabel();
-  if (focusState.phase === "focus") {
-    if (autoLog && focusState.taskId && focusState.sessionLoggedSec > 0) {
-      const secs = focusState.sessionLoggedSec;
-      focusState.sessionLoggedSec = 0;
-      await commitFocusDuration(focusState.taskId, secs, "Pomodoro");
-    }
+  const prevStartedIso = focusState.startedIso;
+  const logTaskId = focusState.taskId;
+  const secsToLog = (autoLog && finishedPhase === "focus" && logTaskId && focusState.sessionLoggedSec > 0)
+    ? focusState.sessionLoggedSec
+    : 0;
+
+  focusState.sessionLoggedSec = 0;
+  if (finishedPhase === "focus") {
     if (focusState.cycle >= totalCycles) {
       focusState.phase = "long_break";
       focusState.phaseTotalSec = Math.max(1, Number(prefs.pomoLong) || 15) * 60;
@@ -2998,32 +3252,43 @@ async function advancePomodoroPhase(autoLog = true) {
       focusState.phaseTotalSec = Math.max(1, Number(prefs.pomoShort) || 5) * 60;
     }
   } else {
-    focusState.cycle = focusState.phase === "long_break" ? 1 : focusState.cycle + 1;
+    focusState.cycle = finishedPhase === "long_break" ? 1 : focusState.cycle + 1;
     focusState.phase = "focus";
     focusState.phaseTotalSec = Math.max(1, Number(prefs.pomoFocus) || 25) * 60;
   }
   focusState.remainingSec = focusState.phaseTotalSec;
   focusState.startedIso = utcNowIso();
-  notifyWebUser(tr("focus_pomodoro_done", { phase: finishedLbl }), "warn");
+
+  if (manualSkip) {
+    playWebSound("focus_reset");
+  } else {
+    const doneSfx = finishedPhase === "focus" ? "pomo_focus_done" : "pomo_break_done";
+    notifyWebUser(tr("focus_pomodoro_done", { phase: finishedLbl }), doneSfx);
+  }
   updateFocusVisuals();
+
+  if (secsToLog > 0) {
+    await commitFocusDuration(logTaskId, secsToLog, "Pomodoro", true, prevStartedIso);
+  }
 }
 async function focusLogAndStop() {
+  unlockWebAudio();
   focusState.running = false;
   const tid = focusState.taskId || $("focusTaskSel").value;
   if (!tid || !tasksById[tid]) { showToast(tr("focus_select_task_warn")); updateFocusVisuals(); return; }
   const secs = focusState.mode === "stopwatch" ? focusState.elapsedSec : focusState.sessionLoggedSec;
   if (secs <= 0) { showToast(tr("focus_no_elapsed")); updateFocusVisuals(); return; }
-  await commitFocusDuration(tid, secs, focusState.mode === "stopwatch" ? "Stopwatch" : "Pomodoro");
-  focusReset();
+  await commitFocusDuration(tid, secs, focusState.mode === "stopwatch" ? "Stopwatch" : "Pomodoro", false, focusState.startedIso);
+  focusReset(false);
 }
-async function commitFocusDuration(tid, addedSec, modeName) {
+async function commitFocusDuration(tid, addedSec, modeName, silentSfx = false, startedIsoOverride = null) {
   const t = tasksById[tid];
   if (!t || !currentUser) return;
   const me = currentUser.username;
   const newTotal = (Number(t.logged_seconds) || 0) + Number(addedSec);
   const logEntry = {
     id: genId("log"), task_id: tid, task_title: t.title || "", username: me, mode: modeName,
-    duration_seconds: Number(addedSec), started_at: focusState.startedIso || utcNowIso(), ended_at: utcNowIso()
+    duration_seconds: Number(addedSec), started_at: startedIsoOverride || focusState.startedIso || utcNowIso(), ended_at: utcNowIso()
   };
   try {
     await mutateUserBlob(me, b => {
@@ -3046,7 +3311,9 @@ async function commitFocusDuration(tid, addedSec, modeName) {
       }, me, `Admin log time: ${tid}`);
     }
     refreshAllViews();
-    notifyWebUser(tr("focus_logged_msg", { duration: formatDuration(addedSec), title: t.title }), "info");
+    if (!silentSfx) {
+      notifyWebUser(tr("focus_logged_msg", { duration: formatDuration(addedSec), title: t.title }), "sw_done");
+    }
   } catch (e) { alert(e.message); }
 }
 
@@ -3110,7 +3377,7 @@ function onSecondTick() {
     } else {
       focusState.remainingSec -= 1;
       if (focusState.phase === "focus") focusState.sessionLoggedSec += 1;
-      if (focusState.remainingSec <= 0) advancePomodoroPhase(true);
+      if (focusState.remainingSec <= 0) advancePomodoroPhase(true, false);
     }
     updateFocusVisuals();
   }
@@ -3318,9 +3585,9 @@ async function adminDeleteUser(target) {
 }
 
 function loadSettingsToUi() {
-  $("setThemeSel").value = prefs.theme || "light_contrast";
+  $("setThemeSel").value = prefs.theme || DEFAULT_THEME_KEY;
   $("customThemeBox").classList.toggle("hidden", prefs.theme !== "custom");
-  const ct = prefs.customTheme || THEME_PRESETS.dark_contrast;
+  const ct = { ...THEME_PRESETS.matcha_matte, ...(prefs.customTheme || {}) };
   $("custBg").value = ct.bg; $("custSurface").value = ct.surface; $("custInput").value = ct.input;
   $("custText").value = ct.text; $("custAccent").value = ct.accent; $("custAccent2").value = ct.accent2;
   $("setLangSel").value = prefs.lang;
@@ -3333,15 +3600,17 @@ function loadSettingsToUi() {
   renderColumnOrderList();
 }
 function onThemeSelectChange() {
-  prefs.theme = $("setThemeSel").value;
+  prefs.theme = $("setThemeSel").value || DEFAULT_THEME_KEY;
+  prefs.prefVer = PREF_SCHEMA_VER;
   $("customThemeBox").classList.toggle("hidden", prefs.theme !== "custom");
   savePrefsToStorage();
   applyActiveTheme();
   updateFocusVisuals();
 }
 function onCustomColorInput(key, val) {
-  prefs.customTheme = { ...(prefs.customTheme || THEME_PRESETS.dark_contrast), [key]: val.toUpperCase() };
+  prefs.customTheme = { ...THEME_PRESETS.matcha_matte, ...(prefs.customTheme || {}), [key]: val.toUpperCase() };
   prefs.theme = "custom";
+  prefs.prefVer = PREF_SCHEMA_VER;
   $("setThemeSel").value = "custom";
   savePrefsToStorage();
   applyActiveTheme();
@@ -3383,6 +3652,7 @@ function onLangSelectChange() {
   refreshAllViews();
 }
 function savePreferences() {
+  prefs.prefVer = PREF_SCHEMA_VER;
   prefs.lang = $("setLangSel").value;
   prefs.syncIntervalSec = Math.max(5, Number($("setSyncSec").value) || 10);
   prefs.pomoFocus = Math.max(1, Number($("setPomoFocus").value) || 25);
@@ -3392,7 +3662,7 @@ function savePreferences() {
   prefs.soundAlerts = $("setSoundAlerts").checked;
   savePrefsToStorage();
   restartSyncTimer();
-  if (!focusState.running) focusReset();
+  if (!focusState.running) focusReset(false);
   retranslateAll();
   showToast(tr("settings_saved_ok"));
 }
@@ -3414,11 +3684,63 @@ async function changePersonalPin() {
   } catch (e) { alert(e.message); }
 }
 
+// PWA Install Prompt, Service Worker & Anti-Blackout Resume Listeners
+let deferredInstallPrompt = null;
+window.addEventListener("beforeinstallprompt", (e) => {
+  e.preventDefault();
+  deferredInstallPrompt = e;
+  const btn = $("btnInstallPwa");
+  if (btn) btn.classList.remove("hidden");
+});
+window.addEventListener("appinstalled", () => {
+  deferredInstallPrompt = null;
+  const btn = $("btnInstallPwa");
+  if (btn) btn.classList.add("hidden");
+  showToast(tr("pwa_installed_ok"));
+});
+async function installPwaApp() {
+  if (!deferredInstallPrompt) return;
+  deferredInstallPrompt.prompt();
+  await deferredInstallPrompt.userChoice;
+  deferredInstallPrompt = null;
+  const btn = $("btnInstallPwa");
+  if (btn) btn.classList.add("hidden");
+}
+function reapplyThemeOnResume() {
+  applyActiveTheme();
+  if (currentUser) updateFocusVisuals();
+}
+window.addEventListener("pageshow", reapplyThemeOnResume);
+window.addEventListener("focus", reapplyThemeOnResume);
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible") {
+    reapplyThemeOnResume();
+    if (currentUser && isGitHubConfigured()) triggerSync(false);
+  }
+});
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js", { scope: "./" }).catch(() => {});
+  });
+}
+
 async function init() {
   document.addEventListener("pointerdown", unlockWebAudio, { passive: true });
   try {
     const savedPref = JSON.parse(localStorage.getItem(STORAGE_PREF_KEY) || "null");
-    if (savedPref) prefs = { ...prefs, ...savedPref };
+    if (savedPref) {
+      prefs = { ...prefs, ...savedPref };
+      if (!savedPref.prefVer || savedPref.prefVer < PREF_SCHEMA_VER) {
+        if (!savedPref.theme || savedPref.theme === "dark_contrast") {
+          prefs.theme = DEFAULT_THEME_KEY;
+        }
+        prefs.prefVer = PREF_SCHEMA_VER;
+        savePrefsToStorage();
+      }
+    } else {
+      prefs.prefVer = PREF_SCHEMA_VER;
+      savePrefsToStorage();
+    }
   } catch {}
   applyActiveTheme();
   loadLocalCache();
